@@ -312,3 +312,16 @@ a.cc-update{text-decoration:none;color:inherit}
 .cc-sec.cc-online h2::after,.cc-sec.cc-online h2::before{content:none;display:none}
 .cc-sec.cc-online p.cc-online-lead{color:#2EE6B8;max-width:none}
 .cc-sec.cc-online p.cc-online-note{max-width:none}
+/* Güncel sürüm bölümü */
+.cc-rel8 h2 small{font-size:.55em;font-weight:600;color:#2EE6B8;letter-spacing:.02em;margin-left:.35rem}
+.cc-rel8-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem;margin-top:1.1rem}
+.cc-rel8-card{padding:1.15rem 1.25rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.cc-rel8-card.is-new{border-color:rgba(245,197,24,.55);box-shadow:inset 3px 0 0 var(--gold)}
+.cc-rel8-card.is-since{box-shadow:inset 3px 0 0 #5BC0FF}
+.cc-rel8-card.is-fix{box-shadow:inset 3px 0 0 #9AA7B8}
+.cc-rel8-card h3{margin:0 0 .45rem;font-family:var(--display);font-size:1.15rem;line-height:1.2;letter-spacing:.03em;color:var(--text)}
+.cc-rel8-card.is-new h3{color:var(--gold)}
+.cc-rel8-card p{margin:0;color:#C9D3E0;line-height:1.6;max-width:none}
+.cc-rel8-card small{display:block;margin-top:.45rem;font-size:.88rem;color:var(--text-soft)}
+.cc-sec.cc-rel8 p.cc-rel8-soon{margin:1rem 0 0;padding:.75rem 1rem;border:1px dashed rgba(91,192,255,.55);border-radius:10px;color:#C9D3E0;max-width:none}
+.cc-rel8-soon b{color:#5BC0FF;letter-spacing:.06em}

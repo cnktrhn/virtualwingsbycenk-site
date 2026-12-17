@@ -1,6 +1,6 @@
 {
-  "latest": "1.0.6",
+  "latest": "1.0.8",
   "url": "https://secure.simmarket.com/account/downloads",
-  "notesEn": "GSX boarding sync, automatic doors, cabin temperature, announced landing time, Online ATC fixes.",
-  "notesTr": "GSX boarding senkronu, otomatik kapılar, kabin ısısı, anons edilen iniş saati, Online ATC düzeltmeleri."
+  "notesEn": "Crew Pad (tablet cabin panel), microphone key, today's crew card, F/O flows and voice commands (Fenix A320), scoring and lighting fixes.",
+  "notesTr": "Crew Pad (tablet kabin paneli), mikrofon tuşu, bugünkü ekip kartı, F/O flow'ları ve sesli komutlar (Fenix A320), puanlama ve ışık düzeltmeleri."
 }
