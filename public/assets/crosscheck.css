@@ -300,3 +300,15 @@ a.cc-update{text-decoration:none;color:inherit}
 .atc-tip .atc-atis{border-top-color:rgba(201,211,224,.25);color:#C9D3E0}
 .atc-tip .atc-atis b{color:#9AA7B8;letter-spacing:.06em}
 .cc-atc-attr .atc-attr-net{display:block}.cc-atc-attr .atc-attr-fir{display:block;font-size:.75rem;opacity:.8}.cc-atc-attr a{color:inherit}
+/* VATSIM / IVAO online uçuş kutusu (sadece yazı, logo yok) */
+.cc-online{position:relative;padding:1.6rem 1.75rem 1.25rem;border:1px solid rgba(46,230,184,.55);border-left:4px solid #2EE6B8;border-radius:14px;background:radial-gradient(ellipse 80% 120% at 0% 0%,rgba(46,230,184,.16),transparent 60%),linear-gradient(135deg,rgba(11,35,64,.95),rgba(4,14,26,.95));box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cc-online h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.15;letter-spacing:.02em;color:#fff}
+.cc-online-lead{margin:0 0 .9rem;font-size:1.08rem;font-weight:600;color:#2EE6B8}
+.cc-online-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.45rem}
+.cc-online-list li{position:relative;padding-left:1.4rem;color:#C9D3E0;line-height:1.5}
+.cc-online-list li::before{content:"";position:absolute;left:.2rem;top:.55em;width:.5rem;height:.5rem;border-radius:50%;background:#2EE6B8;box-shadow:0 0 0 3px rgba(46,230,184,.18)}
+.cc-online-note{margin:0;padding-top:.75rem;border-top:1px solid rgba(201,211,224,.15);font-size:.78rem;line-height:1.5;color:var(--text-soft)}
+@media (max-width:560px){.cc-online{padding:1.25rem 1.1rem 1rem}}
+.cc-sec.cc-online h2::after,.cc-sec.cc-online h2::before{content:none;display:none}
+.cc-sec.cc-online p.cc-online-lead{color:#2EE6B8;max-width:none}
+.cc-sec.cc-online p.cc-online-note{max-width:none}
