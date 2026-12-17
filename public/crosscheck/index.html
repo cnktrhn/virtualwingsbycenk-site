@@ -116,6 +116,25 @@ document.title=CC_T[l];})();
   <p class="cc-rel8-soon"><b><span data-l="tr">YAKINDA:</span><span data-l="en" lang="en">COMING SOON:</span></b> <span data-l="tr">PMDG 737 desteği (checklistler, F/O flow'ları ve sesli komutlar) test aşamasında.</span><span data-l="en" lang="en">PMDG 737 support (checklists, F/O flows and voice commands) is in testing.</span></p>
 </section>
 
+<section class="cc-sec cc-online cc-crewpad" id="crewpad">
+  <h2><span data-l="tr">CREW PAD – Kabininiz artık iPad'inizde</span><span data-l="en" lang="en">CREW PAD – Your cabin, on your iPad</span></h2>
+  <video class="cp-video" src="/images/crewpad/crewpad-demo.mp4" poster="/images/crewpad/crewpad-demo-poster.jpg" width="1280" height="890" autoplay muted loop playsinline preload="metadata" aria-label="Crew Pad demo"></video>
+  <div class="cp-shots">
+    <a class="cp-shot" href="/images/crewpad/crewpad-passengers.jpg" data-zoom><img src="/images/crewpad/crewpad-passengers.jpg" width="1600" height="1112" loading="lazy" alt="Crew Pad: kabin haritası ve özel yolcular" data-alt-en="Crew Pad: cabin map and special passengers"></a>
+    <a class="cp-shot" href="/images/crewpad/crewpad-todays-crew.jpg" data-zoom><img src="/images/crewpad/crewpad-todays-crew.jpg" width="1600" height="1112" loading="lazy" alt="Crew Pad: bugün kiminle uçuyorsunuz ekranı" data-alt-en="Crew Pad: today you're flying with screen"></a>
+  </div>
+  <p class="cc-online-lead"><span data-l="tr">Gerçek bir tablet, gerçek bir kabin. Crew Pad ile kabininizi iPad, Android tablet ya da telefonunuzdan yönetin.</span><span data-l="en" lang="en">A real tablet, a real cabin. With Crew Pad you run your cabin from an iPad, Android tablet or phone.</span></p>
+  <ul class="cc-online-list">
+    <li><span data-l="tr">Canlı kabin haritası: dolu ve boş koltuklar, uyuyan yolcular, servis arabaları, kapılar ve tuvaletler</span><span data-l="en" lang="en">Live cabin map: occupied and empty seats, sleeping passengers, service carts, doors and lavatories</span></li>
+    <li><span data-l="tr">Özel yolcular: tekerlekli sandalye, refakatsiz çocuk, deportee… Belgeleri ve teslim adımlarıyla birlikte</span><span data-l="en" lang="en">Special passengers: wheelchair, unaccompanied minors, deportees… with their documents and handover steps</span></li>
+    <li><span data-l="tr">Kemer ışıkları, kapılar, anonslar ve servis tek dokunuşla</span><span data-l="en" lang="en">Seat belt signs, doors, announcements and service at a single tap</span></li>
+    <li><span data-l="tr">"Bugün kiminle uçuyorsunuz": F/O'nuz ve kabin ekibiniz isim, ülke ve fotoğrafla</span><span data-l="en" lang="en">"Today you're flying with": your F/O and cabin crew with name, country and photo</span></li>
+    <li><span data-l="tr">Uçuş ilerlemesi, rötar bilgisi, yolcu memnuniyeti ve kabin sıcaklığı her an ekranda</span><span data-l="en" lang="en">Flight progress, delay status, passenger satisfaction and cabin temperature always on screen</span></li>
+  </ul>
+  <p class="cp-setup"><span data-l="tr"><b>Kurulum:</b> Ayarlar'da Crew Pad'i açın, QR kodu tabletinizle okutun. Tablet ve bilgisayar aynı Wi-Fi ağında olmalı. Sim içi panel açık olmasa da çalışır.</span><span data-l="en" lang="en"><b>Setup:</b> enable Crew Pad in Settings and scan the QR code with your tablet. Tablet and PC must be on the same Wi-Fi network. Works even without the in-sim panel open.</span></p>
+  <dialog class="cp-zoom" id="cpZoom" aria-label="Crew Pad"><img alt=""><button type="button" class="cp-x" aria-label="Kapat / Close">×</button></dialog>
+</section>
+
 <section class="cc-sec cc-online">
   <h2><span data-l="tr">✈ VATSIM VE IVAO İLE ONLINE UÇ – CANLI ATC CROSS-CHECK'İN İÇİNDE</span><span data-l="en" lang="en">✈ FLY ONLINE WITH VATSIM &amp; IVAO – LIVE ATC INSIDE CROSS-CHECK</span></h2>
   <p class="cc-online-lead"><span data-l="tr">Kapıda ağını seç: VATSIM, IVAO ya da Offline.</span><span data-l="en" lang="en">Choose your network at the gate: VATSIM, IVAO or Offline.</span></p>
@@ -209,5 +228,11 @@ fetch("/crosscheck/version.json",{cache:"no-store"}).then(function(r){return r.j
 }).catch(function(){});
 </script>
 <script src="/assets/sale.js" defer></script>
+<script>
+// Crew Pad: ekran görüntüsüne tıklayınca büyük aç (Esc ya da tıklama kapatır)
+(function(){var d=document.getElementById("cpZoom");if(!d||!d.showModal)return;var im=d.querySelector("img");
+document.querySelectorAll("#crewpad [data-zoom]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var i=a.querySelector("img");im.src=a.href;im.alt=document.documentElement.dataset.l==="en"?i.dataset.altEn:i.alt;d.showModal()})});
+d.addEventListener("click",function(){d.close()});})();
+</script>
 </body>
 </html>

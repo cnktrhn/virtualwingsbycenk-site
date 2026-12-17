@@ -325,3 +325,16 @@ a.cc-update{text-decoration:none;color:inherit}
 .cc-rel8-card small{display:block;margin-top:.45rem;font-size:.88rem;color:var(--text-soft)}
 .cc-sec.cc-rel8 p.cc-rel8-soon{margin:1rem 0 0;padding:.75rem 1rem;border:1px dashed rgba(91,192,255,.55);border-radius:10px;color:#C9D3E0;max-width:none}
 .cc-rel8-soon b{color:#5BC0FF;letter-spacing:.06em}
+/* Crew Pad bölümü (VATSIM kutusuyla aynı koyu tasarım) */
+.cc-crewpad .cp-video{display:block;width:100%;height:auto;aspect-ratio:1280/890;margin:.75rem 0 1rem;border-radius:12px;border:1px solid rgba(201,211,224,.18);background:#071629;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.cp-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1.1rem}
+.cp-shot{display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(201,211,224,.18);cursor:zoom-in;transition:border-color .2s,transform .2s}
+.cp-shot:hover{border-color:#2EE6B8;transform:translateY(-2px)}
+.cp-shot img{display:block;width:100%;height:auto}
+.cc-sec.cc-crewpad p.cp-setup{margin:0;padding-top:.75rem;border-top:1px solid rgba(201,211,224,.15);color:#C9D3E0;max-width:none}
+.cp-setup b{color:#2EE6B8}
+.cp-zoom{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+.cp-zoom::backdrop{background:rgba(2,8,16,.88)}
+.cp-zoom img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:10px;cursor:zoom-out}
+.cp-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#2EE6B8;color:#04121f;font:700 22px/36px sans-serif;cursor:pointer}
+@media (max-width:640px){.cp-shots{grid-template-columns:1fr}.cp-x{top:6px;right:6px}}
