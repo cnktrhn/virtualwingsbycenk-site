@@ -338,3 +338,11 @@ a.cc-update{text-decoration:none;color:inherit}
 .cp-zoom img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:10px;cursor:zoom-out}
 .cp-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#2EE6B8;color:#04121f;font:700 22px/36px sans-serif;cursor:pointer}
 @media (max-width:640px){.cp-shots{grid-template-columns:1fr}.cp-x{top:6px;right:6px}}
+/* v1.0.9 yenilikler + desteklenen uçaklar */
+.cc-v109 h2 small{font-size:.55em;font-weight:600;color:#2EE6B8;margin-left:.35rem}
+.cc-aircraft{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(201,211,224,.15)}
+.cc-aircraft h3{margin:0 0 .55rem;font-family:var(--display);font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.cc-aircraft ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .75rem}
+.cc-aircraft li{padding:.45rem .8rem;border:1px solid rgba(201,211,224,.25);border-radius:8px;background:rgba(7,22,41,.6);color:#C9D3E0}
+.cc-aircraft li b{color:#fff}
+.cc-aircraft li em{font-style:normal;margin-left:.35rem;padding:.05rem .4rem;border-radius:4px;background:var(--gold);color:#071629;font-weight:700;font-size:.75rem;letter-spacing:.06em}
