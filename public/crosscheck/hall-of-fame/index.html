@@ -1,136 +1,116 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hall of Fame — CrossCheck · Virtual Wings by Cenk</title>
-<meta name="description" content="CrossCheck Hall of Fame: XP, uçuş sayısı, uçuş saati ve rozetlere göre en iyi CrossCheck pilotları.">
-<meta name="theme-color" content="#040E1A">
-<link rel="icon" href="/images/logo-emblem.png">
-<link rel="canonical" href="https://virtualwingsbycenk.com/crosscheck/hall-of-fame/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall of Fame · CROSS-CHECK by Virtual Wings</title>
+<meta name="description" content="Every CROSS-CHECK captain and their career: rank, hours, landings and badges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/crosscheck.css">
-<script>
-(function(){var l;try{l=localStorage.getItem("vw_lang")}catch(e){}
-if(l!=="tr"&&l!=="en")l=/^tr/i.test(navigator.language||"")?"tr":"en";
-document.documentElement.lang=l;document.documentElement.dataset.l=l;
-window.CC_T={tr:"Hall of Fame — CrossCheck · Virtual Wings by Cenk",en:"Hall of Fame — CrossCheck · Virtual Wings by Cenk"};
-window.CC_D={tr:"CrossCheck Hall of Fame: XP, uçuş sayısı, uçuş saati ve rozetlere göre en iyi CrossCheck pilotları.",en:"CrossCheck Hall of Fame: the top CrossCheck pilots by XP, flights, flight hours and badges."};
-document.title=CC_T[l];})();
-</script>
-<!--seo-->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Virtual Wings by Cenk">
-<meta property="og:title" content="Hall of Fame">
-<meta property="og:description" content="CrossCheck Hall of Fame: XP, uçuş sayısı, uçuş saati ve rozetlere göre en iyi CrossCheck pilotları.">
-<meta property="og:url" content="https://virtualwingsbycenk.com/crosscheck/hall-of-fame/">
-<meta property="og:image" content="https://virtualwingsbycenk.com/images/og/hof.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="tr_TR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://virtualwingsbycenk.com/images/og/hof.jpg">
-<script data-goatcounter="https://virtualwingsbycenk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!--/seo-->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08121F;--panel:#0E1B2D;--edge:#1F3550;--text:#E8EEF5;--muted:#8FA3BA;--gold:#F5B841;--green:#34D399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 18px}
+.kicker{color:var(--gold);font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em}
+h1{font:800 64px/1 "Barlow Condensed",sans-serif;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0}
+.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:28px 0 8px}
+.show div{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px 16px}
+.show b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.show span{color:var(--muted);font-size:12.5px}
+.show i{font-style:normal;display:block;margin-top:2px;font-weight:600}
+.tools{display:flex;gap:10px;align-items:center;margin:22px 0 4px;flex-wrap:wrap}
+.tools input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--edge);color:var(--text);border-radius:10px;padding:10px 14px;font:inherit}
+.tools input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.count{color:var(--muted);font-size:13px}
+h2{font:800 28px/1 "Barlow Condensed",sans-serif;margin:34px 0 12px;display:flex;align-items:center;gap:12px}
+h2 small{font:600 13px Inter,sans-serif;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--gold);outline:none}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;color:#08111C;flex:none}
+.nm{font-weight:700;font-size:17px;line-height:1.2}
+.sub{color:var(--muted);font-size:12.5px}
+.ep{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
+.ep i{width:18px;height:4px;background:var(--gold);border-radius:1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 10px}
+.stats div{background:#0A1626;border-radius:8px;padding:6px 8px}
+.stats b{display:block;font:800 19px/1.1 "Barlow Condensed",sans-serif}
+.stats span{color:var(--muted);font-size:10.5px}
+.bd{display:flex;flex-wrap:wrap;gap:5px}
+.bd span{font-size:11px;border:1px solid var(--edge);border-radius:20px;padding:2px 8px;color:var(--muted)}
+.bd span.g{border-color:var(--gold);color:var(--gold)}
+.lastf{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.more{display:none;margin-top:10px;border-top:1px solid var(--edge);padding-top:8px}
+.card.open .more{display:block}
+.more table{width:100%;border-collapse:collapse;font-size:12.5px}
+.more td{padding:3px 0;border-bottom:1px solid #132640}
+.more td:last-child{text-align:right}
+.more a{display:inline-block;margin-top:8px;color:var(--gold);font-weight:600;font-size:13px}
+.empty{color:var(--muted);padding:30px 0}
+footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
+@media (max-width:520px){h1{font-size:46px}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
 </head>
-<body class="cc">
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/logo-emblem.png" alt="Virtual Wings by Cenk"><span>Virtual Wings</span></a>
-    <nav class="menu" id="menu">
-      <a href="/crosscheck/"><span data-l="tr">Ürün</span><span data-l="en" lang="en">Product</span></a>
-      <a href="/crosscheck/support/"><span data-l="tr">Destek</span><span data-l="en" lang="en">Support</span></a>
-      <a href="/crosscheck/faq/"><span data-l="tr">SSS</span><span data-l="en" lang="en">FAQ</span></a>
-      <a href="/crosscheck/changelog/"><span data-l="tr">Sürüm notları</span><span data-l="en" lang="en">Changelog</span></a>
-      <a href="/crosscheck/map/"><span data-l="tr">Canlı harita</span><span data-l="en" lang="en">Live map</span></a>
-      <a href="/crosscheck/hall-of-fame/" aria-current="page" class="on"><span data-l="tr">Hall of Fame</span><span data-l="en" lang="en">Hall of Fame</span></a>
-      <a href="/flight-strip/" lang="en">Flight Strip</a>
-      <a class="nav-discord" href="https://discord.gg/4XHEQPBQfG" target="_blank" rel="noopener">Discord</a>
-      <a href="/" class="cc-home"><span data-l="tr">Ana site ↗</span><span data-l="en" lang="en">Main site ↗</span></a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Dil / Language"><a href="#" data-lang="tr" lang="tr">TR</a><a href="#" data-lang="en" lang="en">EN</a></div>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-l="tr">Menü</span><span data-l="en" lang="en">Menu</span></button>
-  </div>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">CROSS-CHECK BY VIRTUAL WINGS</div>
+  <h1 id="t">Hall of Fame</h1>
+  <p class="lead" id="lead">Every captain flying with CROSS-CHECK, with the career they have built: rank, hours, landings and badges. Not a race – a crew room wall.</p>
 </header>
-
-<main>
-<section class="lesson-hero cc-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">Virtual Wings</a> › <a href="/crosscheck/">CrossCheck</a> › <span data-l="tr">Hall of Fame</span><span data-l="en" lang="en">Hall of Fame</span></p>
-    <p class="lesson-kicker">CrossCheck</p>
-    <h1>Hall of Fame</h1>
-    <p class="cc-lead"><span data-l="tr">En çok XP toplayan CrossCheck pilotları. Sıralama her uçuşun sonunda güncellenir.</span><span data-l="en" lang="en">The CrossCheck pilots with the most XP. The ranking updates at the end of every flight.</span></p>
-  </div>
-</section>
-
-<div class="wrap cc-body">
-<section class="cc-sec" id="hofBox" aria-live="polite"><p class="cc-soft">…</p></section>
+<div class="show" id="show"></div>
+<div class="tools"><input id="q" type="search" placeholder="Search name, base or country" aria-label="Search"><span class="count" id="count"></span></div>
+<main id="list"><p class="empty" id="loading">Loading…</p></main>
+<footer id="foot">Careers update after every flight in CROSS-CHECK. Pilots appear with the callsign or name in their CROSS-CHECK profile. To be removed from this page, write to info@virtualwingsbycenk.com.</footer>
 </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Virtual Wings by Cenk · CrossCheck</span>
-    <span><span data-l="tr">İletişim</span><span data-l="en" lang="en">Contact</span>: <a href="mailto:info@virtualwingsbycenk.com">info@virtualwingsbycenk.com</a></span>
-    <a class="ft-discord" href="https://discord.gg/4XHEQPBQfG" target="_blank" rel="noopener"><span data-l="tr">Discord'a katıl →</span><span data-l="en" lang="en">Join our Discord →</span></a>
-  </div>
-</footer>
-
 <script>
-document.getElementById("yr").textContent=new Date().getFullYear();
-(function(){
-var mb=document.getElementById("menuBtn"),mn=document.getElementById("menu");
-mb.addEventListener("click",function(){var o=mn.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
-var md=document.querySelector('meta[name="description"]');
-function setL(l){document.documentElement.lang=l;document.documentElement.dataset.l=l;document.title=CC_T[l];md.content=CC_D[l];
-document.querySelectorAll(".lang-switch a").forEach(function(a){var on=a.dataset.lang===l;a.classList.toggle("on",on);a.setAttribute("aria-pressed",on)});
-try{localStorage.setItem("vw_lang",l)}catch(e){}
-document.dispatchEvent(new CustomEvent("cc-lang",{detail:l}))}
-document.querySelectorAll(".lang-switch a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();setL(a.dataset.lang)})});
-setL(document.documentElement.dataset.l);
-})();
-</script>
-<script>
-window.ccMeta=(function(){var p=null;return function(){if(!p)p=fetch("/crosscheck/rozetler.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(norm);return p}
-function arr(x){if(Array.isArray(x))return x;if(x&&typeof x==="object")return Object.keys(x).map(function(k){var v=x[k];v=(v&&typeof v==="object")?v:{name:String(v)};if(!v.id)v.id=k;return v});return []}
-function norm(j){j=j||{};var ranks={},badges=[];
-arr(j.ranks||j.rutbeler||j["rütbeler"]).forEach(function(r,i){if(r&&r.id)ranks[r.id]=Object.assign({order:i},r)});
-arr(j.badges||j.rozetler).forEach(function(b){if(b&&b.id)badges.push(b)});
-return {ranks:ranks,badges:badges}}})();
-window.ccText=function(o,l,base){if(!o)return "";base=base||"name";return o[base+"_"+l]||o[l]||o[base]||o.name||o.ad||o.title||""};
-</script>
-<script>
-(function(){
-var T={tr:{loading:"Sıralama yükleniyor…",empty:"Henüz sıralamada pilot yok. CrossCheck çıktığında her uçuşun sonunda pilotlar buraya eklenecek. İlk sırayı kapmak için hazır ol!",err:"Sıralama şu an alınamıyor. Biraz sonra tekrar dene.",
-  rank:"Rütbe",xp:"XP",fl:"Uçuş",hr:"Saat",bd:"Rozet",pilot:"Pilot",total:function(n){return n+" pilot sıralamada · ilk 50 gösteriliyor"},mark:"Eğitmen Kaptan ve üstü: Hall of Fame işareti",loc:"tr-TR"},
- en:{loading:"Loading the ranking…",empty:"No pilots in the ranking yet. Once CrossCheck is released, pilots are added here at the end of every flight. Get ready to grab first place!",err:"Can't load the ranking right now. Please try again shortly.",
-  rank:"Rank",xp:"XP",fl:"Flights",hr:"Hours",bd:"Badges",pilot:"Pilot",total:function(n){return n+" pilots ranked · top 50 shown"},mark:"Training Captain and above: Hall of Fame mark",loc:"en-GB"}};
-var lang=function(){return document.documentElement.dataset.l==="en"?"en":"tr"};
-var box=document.getElementById("hofBox"),state={k:"loading"},meta={ranks:{}},order={};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function rn(id){var r=meta.ranks[id];return r?(r[lang()]||r.tr||id):id}
-function marked(id){var r=meta.ranks[id],tc=meta.ranks.training_captain;return r&&tc&&r.order>=tc.order}
-function render(){var t=T[lang()];box.textContent="";
-  if(state.k!=="ok"){box.appendChild(el("p","cc-pilot-msg",t[state.k]));if(state.k==="empty"){var a=el("a","btn primary",lang()==="en"?"About CrossCheck":"CrossCheck'i incele");a.href="/crosscheck/";box.appendChild(a)}return}
-  var list=state.d.pilots,pod=el("div","hof-pod");
-  list.slice(0,3).forEach(function(p,i){var c=el("a","hof-p p"+(i+1));c.href="/crosscheck/pilot/?id="+encodeURIComponent(p.pilotId);
-    c.appendChild(el("span","hof-n",String(i+1)));c.appendChild(el("b",null,p.name+(marked(p.rank)?" ★":"")));c.appendChild(el("small",null,rn(p.rank)));
-    c.appendChild(el("strong",null,p.xp.toLocaleString(t.loc)+" XP"));pod.appendChild(c)});
-  box.appendChild(pod);
-  var tb=el("table","hof-t"),th=el("thead"),tr=el("tr");["#",t.pilot,t.rank,t.xp,t.fl,t.hr,t.bd].forEach(function(h){tr.appendChild(el("th",null,h))});th.appendChild(tr);tb.appendChild(th);
-  var bd=el("tbody");list.forEach(function(p,i){var r=el("tr");r.appendChild(el("td","n",String(i+1)));
-    var td=el("td"),a=el("a",null,p.name+(marked(p.rank)?" ★":""));a.href="/crosscheck/pilot/?id="+encodeURIComponent(p.pilotId);td.appendChild(a);r.appendChild(td);
-    r.appendChild(el("td","rk",rn(p.rank)));r.appendChild(el("td","num",p.xp.toLocaleString(t.loc)));r.appendChild(el("td","num",p.flights.toLocaleString(t.loc)));
-    r.appendChild(el("td","num",p.hours.toLocaleString(t.loc,{maximumFractionDigits:1})));r.appendChild(el("td","num",String(p.badgeCount)));bd.appendChild(r)});
-  tb.appendChild(bd);var wrap=el("div","hof-scroll");wrap.appendChild(tb);box.appendChild(wrap);
-  box.appendChild(el("p","cc-soft",t.total(state.d.total)+" · ★ "+t.mark))}
-document.addEventListener("cc-lang",render);render();
-Promise.all([fetch("/api/cc/top").then(function(r){if(!r.ok)throw 0;return r.json()}),ccMeta()]).then(function(x){meta=x[1];state=x[0].pilots&&x[0].pilots.length?{k:"ok",d:x[0]}:{k:"empty"};render()}).catch(function(){state={k:"err"};render()});
-})();
+const TR=(navigator.language||"").toLowerCase().startsWith("tr");
+const L=TR?{t:"Onur Listesi",lead:"CROSS-CHECK ile uçan bütün kaptanlar ve kurdukları kariyer: rütbe, saat, inişler ve rozetler. Yarış değil – ekip odasının duvarı.",q:"Ad, üs ya da ülke ara",pil:"pilot",pil1:"pilot",fl:"uçuş",hr:"saat",avg:"ort. puan",best:"en iyi iniş",cty:"ülke",rf:"random flight",last:"Son uçuş",open:"Pilot sayfası ↗",smooth:"En yumuşak iniş",hours:"En çok saat",countries:"En çok ülke",rfs:"En çok random flight",none:"Henüz pilot yok.",err:"Liste şu an yüklenemedi. Biraz sonra tekrar deneyin.",foot:"Kariyerler CROSS-CHECK'te her uçuştan sonra güncellenir. Pilotlar CROSS-CHECK profilindeki takma adı ya da adıyla görünür. Bu sayfadan çıkmak için info@virtualwingsbycenk.com adresine yazın.",since:"başlangıç"}
+:{t:"Hall of Fame",lead:document.getElementById("lead").textContent,q:"Search name, base or country",pil:"pilots",pil1:"pilot",fl:"flights",hr:"hours",avg:"avg score",best:"best landing",cty:"countries",rf:"random flights",last:"Last flight",open:"Pilot page ↗",smooth:"Smoothest landing",hours:"Most hours",countries:"Most countries",rfs:"Most random flights",none:"No pilots yet.",err:"The list can't be loaded right now. Please try again shortly.",foot:document.getElementById("foot").textContent,since:"since"};
+document.title=L.t+" · CROSS-CHECK by Virtual Wings";
+document.getElementById("t").textContent=L.t;document.getElementById("lead").textContent=L.lead;document.getElementById("q").placeholder=L.q;document.getElementById("foot").textContent=L.foot;
+const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const flag=c=>c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):"";
+const n0=n=>Math.round(n||0).toLocaleString(TR?"tr-TR":"en-GB");
+let P=[];
+function card(p){
+  const rn=TR?(p.rankTr||p.rankEn):(p.rankEn||p.rankTr);
+  const lf=(p.last||[])[0];
+  const bd=(p.badges||[]).slice(0,8).map(b=>`<span class="${/gold|platinum|legend/i.test(b.tier)?"g":""}">${E(TR?b.tr:b.en)}</span>`).join("")+((p.badges||[]).length>8?`<span>+${p.badges.length-8}</span>`:"");
+  const rows=(p.last||[]).map(f=>`<tr><td>${E(f.date)}</td><td>${E(f.dep)} → ${E(f.arr)}${f.rf?" ★":""}</td><td>${E(f.aircraft)}</td><td>${f.score!=null?f.score+"%":""}${f.fpm!=null?" · "+f.fpm+" fpm":""}</td></tr>`).join("");
+  return `<article class="card" tabindex="0" data-id="${E(p.pilotId)}">
+  <div class="top"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div>
+  <div><div class="nm">${E(p.name)} ${flag(p.country)}</div><div class="sub">${E(rn)}<span class="ep">${"<i></i>".repeat(p.stripes||0)}</span> · ${n0(p.xp)} XP${p.base?" · "+E(p.base):""}</div></div></div>
+  <div class="stats"><div><b>${n0(p.flights)}</b><span>${L.fl}</span></div><div><b>${n0(p.hours)}</b><span>${L.hr}</span></div><div><b>${n0(p.avgScore)}%</b><span>${L.avg}</span></div><div><b>${p.bestFpm!=null?p.bestFpm+"<small style=\"font-size:12px\"> fpm</small>":"–"}</b><span>${L.best}</span></div></div>
+  ${bd?`<div class="bd">${bd}</div>`:""}
+  ${lf?`<div class="lastf">${L.last}: ${E(lf.dep)} → ${E(lf.arr)} · ${E(lf.date)}</div>`:""}
+  <div class="more">${rows?`<table>${rows}</table>`:""}<a href="/crosscheck/pilot/?id=${encodeURIComponent(p.pilotId)}">${L.open}</a></div>
+  </article>`}
+function draw(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=P.filter(p=>!q||[p.name,p.base,p.country,p.rankEn,p.rankTr].join(" ").toLowerCase().includes(q));
+  document.getElementById("count").textContent=`${list.length} ${list.length===1?L.pil1:L.pil}`;
+  const groups={};list.forEach(p=>{const k=p.stripes||0;(groups[k]=groups[k]||[]).push(p)});
+  const keys=Object.keys(groups).map(Number).sort((a,b)=>b-a);
+  document.getElementById("list").innerHTML=list.length?keys.map(k=>{const g=groups[k].sort((a,b)=>b.xp-a.xp);const rn=TR?(g[0].rankTr||g[0].rankEn):(g[0].rankEn||g[0].rankTr);
+    return `<section><h2>${E(rn)}<small>${g.length} ${g.length===1?L.pil1:L.pil}</small></h2><div class="grid">${g.map(card).join("")}</div></section>`}).join(""):`<p class="empty">${L.none}</p>`;
+}
+function show(){
+  const pick=(f,cmp)=>P.filter(f).sort(cmp)[0];
+  const a=pick(p=>p.bestFpm!=null,(x,y)=>x.bestFpm-y.bestFpm),b=pick(p=>p.hours>0,(x,y)=>y.hours-x.hours),c=pick(p=>p.countries>0,(x,y)=>y.countries-x.countries),d=pick(p=>p.rfDone>0,(x,y)=>y.rfDone-x.rfDone);
+  const box=(v,lab,p)=>p?`<div><span>${lab}</span><b>${v}</b><i>${E(p.name)} ${flag(p.country)}</i></div>`:"";
+  document.getElementById("show").innerHTML=box(a&&a.bestFpm+" fpm",L.smooth,a)+box(b&&n0(b.hours)+" h",L.hours,b)+box(c&&c.countries,L.countries,c)+box(d&&d.rfDone,L.rfs,d);
+}
+document.getElementById("q").addEventListener("input",draw);
+document.getElementById("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest("a"))c.classList.toggle("open")});
+document.getElementById("list").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))e.target.classList.toggle("open")});
+fetch("/api/cc/hof").then(r=>r.json()).then(j=>{P=(j.pilots||[]);show();draw()}).catch(()=>{document.getElementById("list").innerHTML=`<p class="empty">${L.err}</p>`});
 </script>
 </body>
 </html>

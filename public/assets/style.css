@@ -679,3 +679,6 @@ html[lang="tr"] .prod.is-new .prod-body h3::after{content:"YENİ"}
 .cc-home-crewpad:hover{border-color:#2EE6B8;transform:translateY(-2px)}
 .cc-home-crewpad img{display:block;width:100%;height:auto}
 .cc-home-crewpad span{display:block;padding:.5rem .75rem;font-family:var(--display);font-weight:700;letter-spacing:.06em;color:#2EE6B8}
+/* Uzun ana menü (Hall of Fame eklendi): geniş ekranlarda sığsın */
+@media (min-width:1381px){nav.menu{gap:.55rem}nav.menu a{font-size:.88rem}}
+@media (min-width:1500px){header.top .wrap{width:min(1600px,100% - 3rem)}nav.menu{gap:.75rem}nav.menu a{font-size:.92rem}}
