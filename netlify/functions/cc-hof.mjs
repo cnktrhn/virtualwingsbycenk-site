@@ -1,7 +1,7 @@
 // CROSS-CHECK Hall of Fame – v1 (23.12.2026)
 // POST /api/cc/hof  : program kariyer özetini gönderir (pilotId + secret). İlk gönderen pilotId'yi sahiplenir (secret'ın SHA-256'sı saklanır).
 // GET  /api/cc/hof  : bütün pilotların özetini döner (Hall of Fame sayfası için). E-posta / seri / IP saklanmaz.
-// Lisans kontrolü /api/cc/profile ile aynı: netlify/lib/lic.mjs
+// NOT (Netlify sohbetine): /api/cc/profile fonksiyonunda "lic" alanı nasıl doğrulanıyorsa aynısını aşağıdaki checkLic() içine koy.
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { checkLic as sharedCheckLic, LIC_STORE } from "../lib/lic.mjs";
@@ -14,11 +14,92 @@ const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) ? Math.min(hi, 
 const sha = (t) => createHash("sha256").update(String(t)).digest("hex");
 
 // Lisans: /api/cc/profile ile aynı kontrol (netlify/lib/lic.mjs → checkLic). Bilet, lisans fonksiyonunun anahtarıyla
-// imzalı olmalı; seri CROSS-CHECK listesinde kayıtlı ve iptal edilmemiş olmalı. Deneme bileti de kabul edilir
-// (deneme sürümündeki kaptanlar da listede görünür). Bozuk / iptal edilmiş / bilet yok → 403.
+// imzalı olmalı; seri CROSS-CHECK listesinde kayıtlı ve iptal edilmemiş olmalı. Deneme bileti de kabul edilir.
+// Bozuk / iptal edilmiş / bilet yok → 403.
 async function checkLic(lic) {
   const r = await sharedCheckLic(lic, getStore(LIC_STORE)).catch(() => null);
   return !!r && (r.licStatus === "licensed" || r.licStatus === "trial");
+}
+
+// Eski pilotlar: /api/cc/profile profilleri "crosscheck" deposunda "pilot/<pilotId>" anahtarıyla saklar
+// (aynı depoda live/ ve auth/ kayıtları da var, bu yüzden yalnız "pilot/" öneki okunur).
+// Kayıt alanları: pilotId, name, rank (rütbe kimliği, ör. "captain"), xp, flights, hours, badges (rozet kimlikleri, küçük harf),
+// updated (unix sn), provisional (yalnız canlı haritadan oluşturulmuş geçici kayıt), licStatus.
+const LEGACY_STORE = "crosscheck";
+const LEGACY_PREFIX = "pilot/";
+// Rütbe ve rozet adları /crosscheck/rozetler.json'dan: kimlik → [EN, TR, şerit] / [EN, TR, seviye, kategori]
+const RANKS = {
+  cadet: ["Cadet", "Öğrenci Pilot", 0],
+  second_officer: ["Second Officer", "İkinci Pilot", 1],
+  first_officer: ["First Officer", "Yardımcı Pilot", 2],
+  senior_fo: ["Senior First Officer", "Kıdemli Yardımcı Pilot", 3],
+  captain: ["Captain", "Kaptan", 4],
+  senior_captain: ["Senior Captain", "Kıdemli Kaptan", 4],
+  training_captain: ["Training Captain", "Eğitmen Kaptan", 4],
+  chief_pilot: ["Chief Pilot", "Baş Pilot", 4],
+};
+const BADGES = {
+  butter: ["Butter", "Tereyağı", "bronze", "İniş"],
+  greaser_streak: ["Greaser Streak", "Yumuşak Seri", "silver", "İniş"],
+  standing_ovation: ["Standing Ovation", "Ayakta Alkış", "bronze", "İniş"],
+  crosswind_king: ["Crosswind King", "Yan Rüzgâr Ustası", "silver", "İniş"],
+  happy_cabin: ["Happy Cabin", "Mutlu Kabin", "silver", "Yolcu"],
+  silver_tongue: ["Silver Tongue", "Tatlı Dil", "silver", "Yolcu"],
+  night_owl: ["Night Owl", "Gece Kuşu", "bronze", "Yolcu"],
+  birthday: ["Happy Birthday", "İyi ki Doğdun", "bronze", "Yolcu"],
+  proposal: ["She Said Yes", "Evet Dedi", "silver", "Yolcu"],
+  full_service: ["Full Service", "Eksiksiz Servis", "bronze", "Yolcu"],
+  on_time: ["On Time", "Dakik", "bronze", "Operasyon"],
+  on_time_10: ["Swiss Watch", "İsviçre Saati", "gold", "Operasyon"],
+  clean_sheet: ["Clean Sheet", "Temiz Sayfa", "silver", "Operasyon"],
+  by_the_book: ["By the Book", "Kitabına Uygun", "gold", "Operasyon"],
+  cross_check_master: ["Cross-Check Master", "Cross-Check Ustası", "silver", "Operasyon"],
+  fuel_watcher: ["Fuel Watcher", "Yakıt Takipçisi", "bronze", "Operasyon"],
+  turnaround_day: ["Full Duty Day", "Dolu Gün", "silver", "Operasyon"],
+  real_ops: ["Real Ops", "Gerçek Operasyon", "gold", "Operasyon"],
+  doctor_on_board: ["Doctor on Board", "Uçakta Doktor Var", "silver", "Acil durum"],
+  born_on_board: ["Born on Board", "Uçakta Doğdu", "legend", "Acil durum"],
+  engine_out: ["Engine Out", "Tek Motor", "gold", "Acil durum"],
+  under_pressure: ["Under Pressure", "Basınç Altında", "gold", "Acil durum"],
+  firefighter: ["Firefighter", "İtfaiyeci", "gold", "Acil durum"],
+  safe_divert: ["Safe Divert", "Güvenli Divert", "bronze", "Acil durum"],
+  keep_calm: ["Keep Calm", "Sakin Ol", "silver", "Acil durum"],
+  first_stamp: ["First Stamp", "İlk Damga", "bronze", "Pasaport"],
+  countries_10: ["Traveller", "Gezgin", "bronze", "Pasaport"],
+  countries_25: ["Globetrotter", "Dünya Gezgini", "silver", "Pasaport"],
+  countries_50: ["Ambassador", "Büyükelçi", "gold", "Pasaport"],
+  continents_6: ["Six Continents", "Altı Kıta", "legend", "Pasaport"],
+  long_haul: ["Long Haul", "Uzun Yol", "silver", "Pasaport"],
+  ultra_long_haul: ["Ultra Long Haul", "Çok Uzun Yol", "gold", "Pasaport"],
+  home_base: ["Home Base", "Ana Üs", "bronze", "Pasaport"],
+  hours_100: ["100 Hours", "100 Saat", "silver", "Pasaport"],
+  hours_1000: ["1000 Hours", "1000 Saat", "legend", "Pasaport"],
+  oops_slide: ["Oops!", "Hoppala!", "fun", "Eğlence"],
+  ding_ding: ["Ding-Ding", "Ding-Ding", "fun", "Eğlence"],
+  comedian: ["Comedian", "Komedyen", "fun", "Eğlence"],
+  spilled_coffee: ["Spilled Coffee", "Dökülen Kahve", "fun", "Eğlence"],
+};
+async function legacyProfiles() {
+  try {
+    const st = getStore(LEGACY_STORE);
+    const { blobs } = await st.list({ prefix: LEGACY_PREFIX });
+    const out = [];
+    for (const b of blobs) {
+      const p = await st.get(b.key, { type: "json" }).catch(() => null);
+      if (!p || typeof p !== "object") continue;
+      if (p.licStatus === "revoked" || p.licStatus === "invalid") continue;   // hof POST'un reddettiği lisanslar burada da görünmez
+      const id = s(p.pilotId || b.key.slice(LEGACY_PREFIX.length), 8), rid = s(p.rank, 32), r = RANKS[rid] || [rid || "Pilot", rid || "Pilot", 0];
+      out.push({
+        pilotId: id, name: s(p.name, 40) || "Pilot", base: "", country: "", color: "#34D399",
+        initials: (s(p.name, 40) || "VW").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase(),
+        rank: s(p.rank, 30), rankEn: r[0], rankTr: r[1], stripes: r[2], xp: num(p.xp, 0, 1e7) ?? 0, flights: num(p.flights, 0, 1e5) ?? 0,
+        hours: num(p.hours, 0, 1e5) ?? 0, avgScore: null, bestFpm: null, countries: 0, airports: 0, nm: 0, rfDone: 0,
+        badges: Array.isArray(p.badges) ? p.badges.slice(0, 60).map((x) => { const id = s(x, 40), d = BADGES[id] || [id.replace(/_/g, " "), id.replace(/_/g, " "), "", ""]; return { id, en: d[0], tr: d[1], tier: d[2], cat: d[3], date: "" }; }) : [],
+        last: [], since: "", updated: num(p.updated, 0, 1e11) ?? 0, legacy: true,
+      });
+    }
+    return out;
+  } catch { return []; }
 }
 
 function clean(b) {
@@ -49,6 +130,10 @@ export default async (req) => {
     const { blobs } = await store.list();
     const all = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" }).catch(() => null)))).filter(Boolean);
     all.forEach((p) => delete p.secretHash);
+    // Eski pilotlar: /api/cc/profile'ın daha önce kaydettiği profiller (ad, rütbe, XP, uçuş, saat, rozet) – hof kaydı olmayanlar listeye eklenir,
+    // böylece yeni sürümü henüz açmamış kaptanlar da görünür. Yeni sürümü açınca kendi tam özetleri bunun yerine geçer.
+    const have = new Set(all.map((p) => p.pilotId));
+    for (const p of await legacyProfiles()) if (p && p.pilotId && !have.has(p.pilotId)) all.push(p);
     return json({ pilots: all, count: all.length }, 200, { "cache-control": "public, max-age=120" });
   }
 

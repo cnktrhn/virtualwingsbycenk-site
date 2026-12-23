@@ -52,6 +52,27 @@ h2 small{font:600 13px Inter,sans-serif;color:var(--muted)}
 .more td:last-child{text-align:right}
 .more a{display:inline-block;margin-top:8px;color:var(--gold);font-weight:600;font-size:13px}
 .empty{color:var(--muted);padding:30px 0}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:8px}
+.tbl th{font:600 11.5px Inter,sans-serif;color:var(--muted);text-align:left;padding:4px 10px;white-space:nowrap;cursor:pointer;user-select:none}
+.tbl th.num,.tbl td.num{text-align:right}
+.tbl th.on{color:var(--gold)}
+.tbl td{background:var(--panel);padding:10px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);white-space:nowrap}
+.tbl td:first-child{border-left:1px solid var(--edge);border-radius:10px 0 0 10px;font:800 20px "Barlow Condensed",sans-serif;color:var(--muted);width:44px;text-align:center}
+.tbl td:last-child{border-right:1px solid var(--edge);border-radius:0 10px 10px 0}
+.tbl tr.p:hover td{border-color:var(--gold);cursor:pointer}
+.tbl tr.top1 td:first-child{color:var(--gold)}
+.who{display:flex;align-items:center;gap:10px}
+.who .av{width:36px;height:36px;font-size:15px}
+.who b{display:block;font-size:15px}
+.who small{color:var(--muted);font-size:12px}
+.xp{font:800 20px "Barlow Condensed",sans-serif;color:var(--gold)}
+.det td{background:#0A1626;border-radius:10px!important;border:1px solid var(--edge)!important;white-space:normal;font:inherit!important;color:var(--text)!important;text-align:left!important}
+.det table{width:100%;font-size:12.5px;border-collapse:collapse;margin-top:8px}
+.det table td{white-space:nowrap!important;background:none!important;border:0!important;border-bottom:1px solid #132640!important;border-radius:0!important;padding:3px 6px;font-size:12.5px!important;color:var(--text)!important;width:auto}
+.det a{color:var(--gold);font-weight:600;font-size:13px;display:inline-block;margin-top:8px}
+.scroll{overflow-x:auto}
+@media (max-width:760px){.hide-s{display:none}}
+
 footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
 @media (max-width:520px){h1{font-size:46px}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
@@ -62,7 +83,7 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
 <header>
   <div class="kicker">CROSS-CHECK BY VIRTUAL WINGS</div>
   <h1 id="t">Hall of Fame</h1>
-  <p class="lead" id="lead">Every captain flying with CROSS-CHECK, with the career they have built: rank, hours, landings and badges. Not a race – a crew room wall.</p>
+  <p class="lead" id="lead">Every captain flying with CROSS-CHECK, with the career they have built: rank, hours, landings and badges. </p>
 </header>
 <div class="show" id="show"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search name, base or country" aria-label="Search"><span class="count" id="count"></span></div>
@@ -70,36 +91,42 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
 <footer id="foot">Careers update after every flight in CROSS-CHECK. Pilots appear with the callsign or name in their CROSS-CHECK profile. To be removed from this page, write to info@virtualwingsbycenk.com.</footer>
 </div>
 <script>
-const TR=(navigator.language||"").toLowerCase().startsWith("tr");
-const L=TR?{t:"Onur Listesi",lead:"CROSS-CHECK ile uçan bütün kaptanlar ve kurdukları kariyer: rütbe, saat, inişler ve rozetler. Yarış değil – ekip odasının duvarı.",q:"Ad, üs ya da ülke ara",pil:"pilot",pil1:"pilot",fl:"uçuş",hr:"saat",avg:"ort. puan",best:"en iyi iniş",cty:"ülke",rf:"random flight",last:"Son uçuş",open:"Pilot sayfası ↗",smooth:"En yumuşak iniş",hours:"En çok saat",countries:"En çok ülke",rfs:"En çok random flight",none:"Henüz pilot yok.",err:"Liste şu an yüklenemedi. Biraz sonra tekrar deneyin.",foot:"Kariyerler CROSS-CHECK'te her uçuştan sonra güncellenir. Pilotlar CROSS-CHECK profilindeki takma adı ya da adıyla görünür. Bu sayfadan çıkmak için info@virtualwingsbycenk.com adresine yazın.",since:"başlangıç"}
-:{t:"Hall of Fame",lead:document.getElementById("lead").textContent,q:"Search name, base or country",pil:"pilots",pil1:"pilot",fl:"flights",hr:"hours",avg:"avg score",best:"best landing",cty:"countries",rf:"random flights",last:"Last flight",open:"Pilot page ↗",smooth:"Smoothest landing",hours:"Most hours",countries:"Most countries",rfs:"Most random flights",none:"No pilots yet.",err:"The list can't be loaded right now. Please try again shortly.",foot:document.getElementById("foot").textContent,since:"since"};
+const TR=new URLSearchParams(location.search).get("lang")==="tr";   // site İngilizce; Türkçe yalnız ?lang=tr
+const L=TR?{t:"Onur Listesi",lead:"CROSS-CHECK ile uçan bütün kaptanlar ve kurdukları kariyer: rütbe, saat, inişler ve rozetler.",q:"Ad, üs ya da ülke ara",pil:"pilot",pil1:"pilot",fl:"Uçuş",hr:"Saat",avg:"Ort. puan",best:"En iyi iniş",cty:"Ülke",rf:"Random flight",last:"Son uçuş",open:"Pilot sayfası ↗",smooth:"En yumuşak iniş",hours:"En çok saat",countries:"En çok ülke",rfs:"En çok random flight",none:"Aramaya uyan pilot yok.",soon:"Liste, kaptanlar CROSS-CHECK'in yeni sürümünü açtıkça dolacak – geçmiş uçuşları dahil.",err:"Liste şu an yüklenemedi. Biraz sonra tekrar deneyin.",foot:"Kariyerler CROSS-CHECK'te her uçuştan sonra güncellenir. Pilotlar CROSS-CHECK profilindeki takma adı ya da adıyla görünür. Bu sayfadan çıkmak için info@virtualwingsbycenk.com adresine yazın.",since:"başlangıç",pilot:"Pilot",rank:"Rütbe",bdg:"Rozet"}
+:{t:"Hall of Fame",lead:document.getElementById("lead").textContent,q:"Search name, base or country",pil:"pilots",pil1:"pilot",fl:"Flights",hr:"Hours",avg:"Avg score",best:"Best landing",cty:"Countries",rf:"Random flights",last:"Last flight",open:"Pilot page ↗",smooth:"Smoothest landing",hours:"Most hours",countries:"Most countries",rfs:"Most random flights",none:"No pilot matches your search.",soon:"The list fills up as captains open the new CROSS-CHECK version – past flights included.",err:"The list can't be loaded right now. Please try again shortly.",foot:document.getElementById("foot").textContent,since:"since",pilot:"Pilot",rank:"Rank",bdg:"Badges"};
 document.title=L.t+" · CROSS-CHECK by Virtual Wings";
 document.getElementById("t").textContent=L.t;document.getElementById("lead").textContent=L.lead;document.getElementById("q").placeholder=L.q;document.getElementById("foot").textContent=L.foot;
 const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const flag=c=>c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):"";
 const n0=n=>Math.round(n||0).toLocaleString(TR?"tr-TR":"en-GB");
-let P=[];
-function card(p){
+let P=[],SORT="xp",OPEN="";
+const COLS=[["xp","XP"],["flights",null],["hours",null],["avgScore",null],["bestFpm",null],["badges",null]];
+function badgeTxt(p){return (p.badges||[]).map(b=>E(TR?b.tr:b.en)).join(" · ")}
+function row(p,i){
   const rn=TR?(p.rankTr||p.rankEn):(p.rankEn||p.rankTr);
   const lf=(p.last||[])[0];
-  const bd=(p.badges||[]).slice(0,8).map(b=>`<span class="${/gold|platinum|legend/i.test(b.tier)?"g":""}">${E(TR?b.tr:b.en)}</span>`).join("")+((p.badges||[]).length>8?`<span>+${p.badges.length-8}</span>`:"");
   const rows=(p.last||[]).map(f=>`<tr><td>${E(f.date)}</td><td>${E(f.dep)} → ${E(f.arr)}${f.rf?" ★":""}</td><td>${E(f.aircraft)}</td><td>${f.score!=null?f.score+"%":""}${f.fpm!=null?" · "+f.fpm+" fpm":""}</td></tr>`).join("");
-  return `<article class="card" tabindex="0" data-id="${E(p.pilotId)}">
-  <div class="top"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div>
-  <div><div class="nm">${E(p.name)} ${flag(p.country)}</div><div class="sub">${E(rn)}<span class="ep">${"<i></i>".repeat(p.stripes||0)}</span> · ${n0(p.xp)} XP${p.base?" · "+E(p.base):""}</div></div></div>
-  <div class="stats"><div><b>${n0(p.flights)}</b><span>${L.fl}</span></div><div><b>${n0(p.hours)}</b><span>${L.hr}</span></div><div><b>${n0(p.avgScore)}%</b><span>${L.avg}</span></div><div><b>${p.bestFpm!=null?p.bestFpm+"<small style=\"font-size:12px\"> fpm</small>":"–"}</b><span>${L.best}</span></div></div>
-  ${bd?`<div class="bd">${bd}</div>`:""}
-  ${lf?`<div class="lastf">${L.last}: ${E(lf.dep)} → ${E(lf.arr)} · ${E(lf.date)}</div>`:""}
-  <div class="more">${rows?`<table>${rows}</table>`:""}<a href="/crosscheck/pilot/?id=${encodeURIComponent(p.pilotId)}">${L.open}</a></div>
-  </article>`}
+  return `<tr class="p ${i===0?"top1":""}" data-id="${E(p.pilotId)}" tabindex="0">
+   <td>${i+1}</td>
+   <td><div class="who"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div><div><b>${E(p.name)} ${flag(p.country)}</b><small>${p.base?E(p.base):""}</small></div></div></td>
+   <td>${E(rn)} <span class="ep">${"<i></i>".repeat(p.stripes||0)}</span></td>
+   <td class="num xp">${n0(p.xp)}</td>
+   <td class="num">${n0(p.flights)}</td>
+   <td class="num hide-s">${n0(p.hours)}</td>
+   <td class="num hide-s">${p.avgScore!=null?n0(p.avgScore)+"%":"–"}</td>
+   <td class="num hide-s">${p.bestFpm!=null?p.bestFpm+" fpm":"–"}</td>
+   <td class="num hide-s">${(p.badges||[]).length}</td>
+   <td class="hide-s">${lf?E(lf.dep)+" → "+E(lf.arr)+"<br><small style='color:var(--muted)'>"+E(lf.date)+"</small>":"–"}</td>
+  </tr>${OPEN===p.pilotId?`<tr class="det"><td colspan="10">${badgeTxt(p)?`<div><b>${L.bdg}:</b> ${badgeTxt(p)}</div>`:""}<div style="margin-top:4px;color:var(--muted)">${L.cty}: ${p.countries} · ${L.rf}: ${p.rfDone} · ${n0(p.nm)} nm${p.since?" · "+L.since+" "+E(p.since):""}</div>${rows?`<table>${rows}</table>`:""}<a href="/crosscheck/pilot/?id=${encodeURIComponent(p.pilotId)}">${L.open}</a></td></tr>`:""}`}
 function draw(){
   const q=document.getElementById("q").value.trim().toLowerCase();
   const list=P.filter(p=>!q||[p.name,p.base,p.country,p.rankEn,p.rankTr].join(" ").toLowerCase().includes(q));
+  const key=SORT, val=p=>key==="badges"?(p.badges||[]).length:key==="bestFpm"?(p.bestFpm==null?1e9:p.bestFpm):(p[key]||0);
+  list.sort((a,b)=>key==="bestFpm"?val(a)-val(b):val(b)-val(a));
   document.getElementById("count").textContent=`${list.length} ${list.length===1?L.pil1:L.pil}`;
-  const groups={};list.forEach(p=>{const k=p.stripes||0;(groups[k]=groups[k]||[]).push(p)});
-  const keys=Object.keys(groups).map(Number).sort((a,b)=>b-a);
-  document.getElementById("list").innerHTML=list.length?keys.map(k=>{const g=groups[k].sort((a,b)=>b.xp-a.xp);const rn=TR?(g[0].rankTr||g[0].rankEn):(g[0].rankEn||g[0].rankTr);
-    return `<section><h2>${E(rn)}<small>${g.length} ${g.length===1?L.pil1:L.pil}</small></h2><div class="grid">${g.map(card).join("")}</div></section>`}).join(""):`<p class="empty">${L.none}</p>`;
+  const th=(k,lab,cls)=>`<th class="${cls||""} ${k&&SORT===k?"on":""}" ${k?`data-k="${k}"`:""}>${lab}${k&&SORT===k?" ▾":""}</th>`;
+  const head=`<thead><tr>${th("","#")}${th("",L.pilot)}${th("",L.rank)}${th("xp","XP","num")}${th("flights",L.fl,"num")}${th("hours",L.hr,"num hide-s")}${th("avgScore",L.avg,"num hide-s")}${th("bestFpm",L.best,"num hide-s")}${th("badges",L.bdg,"num hide-s")}${th("",L.last,"hide-s")}</tr></thead>`;
+  document.getElementById("list").innerHTML=`<div class="scroll"><table class="tbl">${head}<tbody>${list.map(row).join("")}</tbody></table></div>`+(list.length?"":`<p class="empty">${q?L.none:L.soon}</p>`);
 }
 function show(){
   const pick=(f,cmp)=>P.filter(f).sort(cmp)[0];
@@ -108,8 +135,8 @@ function show(){
   document.getElementById("show").innerHTML=box(a&&a.bestFpm+" fpm",L.smooth,a)+box(b&&n0(b.hours)+" h",L.hours,b)+box(c&&c.countries,L.countries,c)+box(d&&d.rfDone,L.rfs,d);
 }
 document.getElementById("q").addEventListener("input",draw);
-document.getElementById("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest("a"))c.classList.toggle("open")});
-document.getElementById("list").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))e.target.classList.toggle("open")});
+document.getElementById("list").addEventListener("click",e=>{const h=e.target.closest("th[data-k]");if(h){SORT=h.dataset.k;draw();return}const r=e.target.closest("tr.p");if(r&&!e.target.closest("a")){OPEN=OPEN===r.dataset.id?"":r.dataset.id;draw()}});
+document.getElementById("list").addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("tr.p");if(e.key==="Enter"&&r){OPEN=OPEN===r.dataset.id?"":r.dataset.id;draw()}});
 fetch("/api/cc/hof").then(r=>r.json()).then(j=>{P=(j.pilots||[]);show();draw()}).catch(()=>{document.getElementById("list").innerHTML=`<p class="empty">${L.err}</p>`});
 </script>
 </body>
