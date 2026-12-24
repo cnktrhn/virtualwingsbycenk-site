@@ -1,4 +1,4 @@
-// CROSS-CHECK Hall of Fame – v1 (23.12.2026)
+// CROSS-CHECK Hall of Fame – v2 (24.12.2026): + months (aylık XP – "Top Pilot of the Month")
 // POST /api/cc/hof  : program kariyer özetini gönderir (pilotId + secret). İlk gönderen pilotId'yi sahiplenir (secret'ın SHA-256'sı saklanır).
 // GET  /api/cc/hof  : bütün pilotların özetini döner (Hall of Fame sayfası için). E-posta / seri / IP saklanmaz.
 // NOT (Netlify sohbetine): /api/cc/profile fonksiyonunda "lic" alanı nasıl doğrulanıyorsa aynısını aşağıdaki checkLic() içine koy.
@@ -102,6 +102,15 @@ async function legacyProfiles() {
   } catch { return []; }
 }
 
+// Aylık XP: { "2026-12": { xp, flights } } – en fazla son 13 ay
+function cleanMonths(m) {
+  const out = {};
+  if (!m || typeof m !== "object") return out;
+  for (const k of Object.keys(m).filter((k) => /^\d{4}-\d{2}$/.test(k)).sort().slice(-13))
+    out[k] = { xp: num(m[k]?.xp, 0, 1e6) ?? 0, flights: num(m[k]?.flights, 0, 1e4) ?? 0 };
+  return out;
+}
+
 function clean(b) {
   const badges = Array.isArray(b.badges) ? b.badges.slice(0, 60).map((x) => ({
     id: s(x?.id, 40), en: s(x?.en, 60), tr: s(x?.tr, 60), tier: s(x?.tier, 20), cat: s(x?.cat, 30), date: s(x?.date, 10),
@@ -118,7 +127,7 @@ function clean(b) {
     xp: num(b.xp, 0, 1e7) ?? 0, flights: num(b.flights, 0, 1e5) ?? 0, hours: num(b.hours, 0, 1e5) ?? 0,
     avgScore: num(b.avgScore, 0, 100) ?? 0, bestFpm: num(b.bestFpm, 0, 5000), countries: num(b.countries, 0, 300) ?? 0,
     airports: num(b.airports, 0, 1e5) ?? 0, nm: num(b.nm, 0, 1e8) ?? 0, rfDone: num(b.rfDone, 0, 1e5) ?? 0,
-    since: s(b.since, 10), badges, last, updated: Math.floor(Date.now() / 1000),
+    since: s(b.since, 10), badges, last, months: cleanMonths(b.months), updated: Math.floor(Date.now() / 1000),
   };
 }
 
