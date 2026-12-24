@@ -1,4 +1,5 @@
 // CROSS-CHECK Hall of Fame – v2 (24.12.2026): + months (aylık XP – "Top Pilot of the Month")
+// v3 (24.12.2026): HOF_STAFF env'deki pilotlar staff:true – yarışma dışı (liste ve kazanan hesabında)
 // POST /api/cc/hof  : program kariyer özetini gönderir (pilotId + secret). İlk gönderen pilotId'yi sahiplenir (secret'ın SHA-256'sı saklanır).
 // GET  /api/cc/hof  : bütün pilotların özetini döner (Hall of Fame sayfası için). E-posta / seri / IP saklanmaz.
 // NOT (Netlify sohbetine): /api/cc/profile fonksiyonunda "lic" alanı nasıl doğrulanıyorsa aynısını aşağıdaki checkLic() içine koy.
@@ -143,6 +144,9 @@ export default async (req) => {
     // böylece yeni sürümü henüz açmamış kaptanlar da görünür. Yeni sürümü açınca kendi tam özetleri bunun yerine geçer.
     const have = new Set(all.map((p) => p.pilotId));
     for (const p of await legacyProfiles()) if (p && p.pilotId && !have.has(p.pilotId)) all.push(p);
+    // v3 (24.12.2026): Virtual Wings ekibi "Top Pilot of the Month" yarışmasına katılmaz – Netlify env HOF_STAFF = pilot kimlikleri (virgülle)
+    const STAFF = new Set(String(process.env.HOF_STAFF || "").toUpperCase().split(/[\s,;]+/).filter(Boolean));
+    all.forEach((p) => { if (STAFF.has(String(p.pilotId).toUpperCase())) p.staff = true; else delete p.staff; });
     return json({ pilots: all, count: all.length }, 200, { "cache-control": "public, max-age=120" });
   }
 

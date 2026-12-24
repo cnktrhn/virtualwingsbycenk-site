@@ -89,6 +89,7 @@ h2 small{font:600 13px Inter,sans-serif;color:var(--muted)}
 .motm .rules{color:var(--muted);font-size:12.5px;margin:8px 0 0}
 .motm ol{margin:8px 0 0;padding:0;list-style:none;display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 .motm ol b{color:var(--text)}
+.staff{color:#F5B841}
 .past{margin-top:10px;font-size:12.5px;color:var(--muted)}
 .past b{color:var(--text)}
 @media (max-width:640px){.motm{grid-template-columns:1fr}.motm .pics,.motm .pics img.big{width:180px}.motm .pics img.big{height:214px}.motm h2{font-size:32px}}
@@ -124,7 +125,8 @@ let P=[],SORT="xp",OPEN="";
 const now=new Date(),MK=now.toISOString().slice(0,7);
 const mxp=(p,k=MK)=>((p.months||{})[k]||{}).xp||0, mfl=(p,k=MK)=>((p.months||{})[k]||{}).flights||0;
 const mname=k=>new Date(k+"-15T00:00:00Z").toLocaleString(TR?"tr-TR":"en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
-function leaders(k){return P.filter(p=>mxp(p,k)>0).sort((a,b)=>mxp(b,k)-mxp(a,k)||mfl(b,k)-mfl(a,k))}
+const START="2026-12";
+function leaders(k){return k<START?[]:P.filter(p=>!p.staff&&mxp(p,k)>0).sort((a,b)=>mxp(b,k)-mxp(a,k)||mfl(b,k)-mfl(a,k))}
 function motm(){
   const ls=leaders(MK), w=ls[0];
   const end=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1), days=Math.ceil((end-now)/864e5);
@@ -146,7 +148,7 @@ function row(p,i){
   const rows=(p.last||[]).map(f=>`<tr><td>${E(f.date)}</td><td>${E(f.dep)} → ${E(f.arr)}${f.rf?" ★":""}</td><td>${E(f.aircraft)}</td><td>${f.score!=null?f.score+"%":""}${f.fpm!=null?" · "+f.fpm+" fpm":""}</td></tr>`).join("");
   return `<tr class="p ${i===0?"top1":""}" data-id="${E(p.pilotId)}" tabindex="0">
    <td>${i+1}</td>
-   <td><div class="who"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div><div><b>${E(p.name)} ${flag(p.country)}</b><small>${p.base?E(p.base):""}</small></div></div></td>
+   <td><div class="who"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div><div><b>${E(p.name)} ${flag(p.country)}</b><small>${p.base?E(p.base):""}${p.staff?`${p.base?" · ":""}<span class="staff">${TR?"Virtual Wings ekibi – yarışma dışı":"Virtual Wings team – not in the monthly contest"}</span>`:""}</small></div></div></td>
    <td>${E(rn)} <span class="ep">${"<i></i>".repeat(p.stripes||0)}</span></td>
    <td class="num xp">${n0(p.xp)}</td>
    <td class="num">${mxp(p)?n0(mxp(p)):"–"}</td>
