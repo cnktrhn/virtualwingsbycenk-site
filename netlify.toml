@@ -19,3 +19,20 @@
   [headers.values]
     Cache-Control = "no-cache"
     Content-Type = "application/json; charset=utf-8"
+
+# CROSS-CHECK kılavuzları: /manuals/ → CROSS-CHECK sayfasındaki Kılavuzlar bölümü
+[[redirects]]
+  from = "/manuals"
+  to = "/crosscheck/#kilavuzlar"
+  status = 302
+
+[[redirects]]
+  from = "/manuals/"
+  to = "/crosscheck/#kilavuzlar"
+  status = 302
+
+# Eski kılavuz adresleri (Kasım 2026) yeni PDF'lere gider
+[[redirects]]
+  from = "/crosscheck/manual/*"
+  to = "/manuals/:splat"
+  status = 301

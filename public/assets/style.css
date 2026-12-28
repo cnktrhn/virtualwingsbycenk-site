@@ -682,3 +682,5 @@ html[lang="tr"] .prod.is-new .prod-body h3::after{content:"YENİ"}
 /* Uzun ana menü (Hall of Fame eklendi): geniş ekranlarda sığsın */
 @media (min-width:1381px){nav.menu{gap:.55rem}nav.menu a{font-size:.88rem}}
 @media (min-width:1500px){header.top .wrap{width:min(1600px,100% - 3rem)}nav.menu{gap:.75rem}nav.menu a{font-size:.92rem}}
+footer .ft-manuals{color:var(--gold);text-decoration:none;font-weight:600}
+footer .ft-manuals:hover{color:#fff}
