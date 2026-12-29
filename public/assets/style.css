@@ -686,3 +686,7 @@ footer .ft-manuals{color:var(--gold);text-decoration:none;font-weight:600}
 footer .ft-manuals:hover{color:#fff}
 /* Galeri: alt yazı (ör. tasarım görseli notu) */
 .gal-cap small,.lb-cap small{display:block;margin-top:.2rem;font-size:.78rem;opacity:.8}
+/* Galeri: çok geniş görseller kırpılmadan sığar, arkası aynı görselin bulanık hali */
+.gallery button.gal-fit{isolation:isolate}
+.gallery button.gal-fit::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(16px) brightness(.55);z-index:-1}
+.gallery button.gal-fit img{object-fit:contain;object-position:50% 22%}

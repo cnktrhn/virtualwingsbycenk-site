@@ -585,8 +585,8 @@ const AYARLAR = {
     { src: "images/galeri-vw-1.jpg", tr: "Fenix A321 · Virtual Wings kaplaması (TC-VWG)", en: "Fenix A321 · Virtual Wings livery (TC-VWG)" },
     { src: "images/galeri-vw-2.jpg", tr: "Virtual Wings kaplaması, apronda", en: "The Virtual Wings livery on the apron" },
     { src: "images/galeri-mka-1.jpg", tr: "Fenix A321 · Cumhuriyet'in 103. yılı özel kaplaması (TC-MKA)", en: "Fenix A321 · Republic of Türkiye 103rd anniversary livery (TC-MKA)" },
-    { src: "images/galeri-vw-a321-iae.jpg", tr: "Virtual Wings A321 IAE – kurumsal kaplama", en: "Virtual Wings A321 IAE – house livery", subTr: "Tasarım görseli. MSFS 2020 Fenix A321 kaplaması – yakında.", subEn: "Concept art. Fenix A321 livery for MSFS 2020 – coming soon." },
-    { src: "images/galeri-vw-a319-iae.jpg", tr: "Virtual Wings A319 IAE – kurumsal kaplama", en: "Virtual Wings A319 IAE – house livery", subTr: "Tasarım görseli. MSFS 2020 Fenix A319 kaplaması – yakında.", subEn: "Concept art. Fenix A319 livery for MSFS 2020 – coming soon." }
+    { src: "images/galeri-vw-a321-iae.jpg", fit: "contain", tr: "Virtual Wings A321 IAE – kurumsal kaplama", en: "Virtual Wings A321 IAE – house livery", subTr: "Tasarım görseli. MSFS 2020 Fenix A321 kaplaması – yakında.", subEn: "Concept art. Fenix A321 livery for MSFS 2020 – coming soon." },
+    { src: "images/galeri-vw-a319-iae.jpg", fit: "contain", tr: "Virtual Wings A319 IAE – kurumsal kaplama", en: "Virtual Wings A319 IAE – house livery", subTr: "Tasarım görseli. MSFS 2020 Fenix A319 kaplaması – yakında.", subEn: "Concept art. Fenix A319 livery for MSFS 2020 – coming soon." }
   ]
 };
 /* ========================================================== */
@@ -732,7 +732,7 @@ const g = $("#gallery");
 if (AYARLAR.galeri.length){
   const galEn = document.documentElement.lang === "en", galAlt = "Uçuş ekran görüntüsü";
   g.innerHTML = AYARLAR.galeri.map(it => { const o = typeof it === "string" ? { src: it } : it, cap = (galEn ? o.en : o.tr) || "", sub = (galEn ? o.subEn : o.subTr) || "";
-    return `<button><img src="${o.src}" alt="${cap || galAlt}" loading="lazy">${cap ? `<span class="gal-cap">${cap}${sub ? `<small>${sub}</small>` : ""}</span>` : ""}</button>`; }).join("");
+    return `<button${o.fit === "contain" ? ` class="gal-fit" style="--bg:url('${o.src}')"` : ""}><img src="${o.src}" alt="${cap || galAlt}" loading="lazy">${cap ? `<span class="gal-cap">${cap}${sub ? `<small>${sub}</small>` : ""}</span>` : ""}</button>`; }).join("");
   g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const c = b.querySelector(".gal-cap");
     ac(`<img src="${b.querySelector('img').src}" alt="">${c ? `<p class="lb-cap">${c.innerHTML}</p>` : ""}`); }));
 } else {
