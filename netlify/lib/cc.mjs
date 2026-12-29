@@ -130,10 +130,9 @@ export async function position(req, store, now = Date.now(), fstore = null, lsto
   rec.altFt = Math.round(rec.altFt); rec.gsKt = Math.round(rec.gsKt); rec.hdg = Math.round(rec.hdg) % 360;
   // Plan gönderilmediyse aynı uçuşun önceki planı korunur
   const same = prev && prev.flight === rec.flight && prev.dep === rec.dep && prev.arr === rec.arr;
-  // Son uçuşlar: önceki uçuş indiyse ve şimdi yeni bir uçuş (başka uçuş no ya da yeniden kalkış) başladıysa önceki uçuşu kaydet.
+  // Aynı uçuşun devamı mı? (önceki uçuş indiyse ve yeniden kalkış başladıysa yeni uçuş sayılır)
   const airborne = AIR_PHASES.includes(rec.phase);
   const cont = same && !(prev._land && airborne);
-  if (prev && !cont) await finalizeFlight(fstore, prev);
   if (route === undefined && same && typeof prev.route === "string") route = prev.route;
   if (pts === undefined && same && Array.isArray(prev.pts)) pts = prev.pts;
   const extra = {};
@@ -153,7 +152,6 @@ export async function position(req, store, now = Date.now(), fstore = null, lsto
   if (m._tOff || airborne) extra._tOff = m._tOff || rec.ts;
   extra._land = !!m._land || (extra._air && rec.phase === "landed");
   if (extra._land) extra._tOn = m._tOn || rec.ts;
-  if (m._rec) extra._rec = true;
   // Lisans işareti (bilgi amaçlı; istek bu yüzden reddedilmez). Bilet saklanmaz, yalnızca sonuç ve bilet özeti.
   const L = await liveLic(o, prev, lstore, now).catch(() => null);
   if (L) Object.assign(extra, L);
@@ -172,38 +170,8 @@ export async function position(req, store, now = Date.now(), fstore = null, lsto
   return ok();
 }
 
-// Mevcut program sürümü için: uçuş özeti canlı harita verisinden çıkarılır (konum kayıtları + /end ya da /profile).
-// Yalnızca kalkıp inmiş (airborne → landed) ve 5–1200 dakika süren uçuşlar yazılır; yarım kalan uçuş yazılmaz.
-// Programın gönderemediği alanlar (iniş fpm'i, not, tescil, havayolu) boş kalır.
-const nmBetween = (a, b) => {
-  const R = Math.PI / 180, la1 = a[0] * R, la2 = b[0] * R, dla = la2 - la1, dlo = (b[1] - a[1]) * R;
-  return 2 * 3440.065 * Math.asin(Math.min(1, Math.sqrt(Math.sin(dla / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dlo / 2) ** 2)));
-};
-async function finalizeFlight(fstore, r) {
-  if (!fstore || !r || !r._air || !r._land || r._rec || typeof r._t0 !== "number") return false;
-  const blockMin = Math.round((r.ts - r._t0) / 60);
-  if (blockMin < 5 || blockMin > 1200) return false;
-  const airMin = r._tOff && r._tOn > r._tOff ? Math.round((r._tOn - r._tOff) / 60) : null;
-  if (typeof airMin === "number" && airMin < MIN_AIR) return false;
-  const line = Array.isArray(r.pts) && r.pts.length >= 2 ? r.pts : Array.isArray(r.track) && r.track.length >= 2 ? r.track : null;
-  const a = line ? line[0] : null, b = line ? line[line.length - 1] : null;
-  const end = Math.floor((typeof r._rx === "number" ? r._rx : r.ts * 1000) / 1000);
-  const rec = {
-    pilotId: r.pilotId, name: cut(r.name, 40), rank: cut(r.rank, 32),
-    flight: cut(r.flight, 12), airline: "", aircraft: cut(r.aircraft, 8), reg: "",
-    dep: icao(r.dep), arr: icao(r.arr),
-    depLat: a ? a[0] : null, depLon: a ? a[1] : null, arrLat: b ? b[0] : null, arrLon: b ? b[1] : null,
-    blockMin, airMin,
-    distNm: a && b ? Math.round(nmBetween(a, b)) : null, fpm: null, score: null, grade: "",
-    ts: end, src: "auto", t0: r._t0,
-  };
-  if (r.licStatus) { rec.licStatus = r.licStatus; if (r.licHint) rec.licHint = r.licHint; }
-  const list = await fstore.get("recent", { type: "json" }).catch(() => null);
-  const old = Array.isArray(list) ? list : [];
-  if (old.some((f) => f && f.pilotId === rec.pilotId && f.t0 === rec.t0)) return false;   // aynı uçuş ikinci kez yazılmaz
-  await fstore.setJSON("recent", [rec, ...old].slice(0, RECENT_KEEP));
-  return true;
-}
+// "Son uçuşlar" listesine yalnızca programın /api/cc/flight ile gönderdiği puanlı uçuş özetleri girer.
+// (Eskiden canlı harita verisinden puansız "otomatik" kayıt da çıkarılıyordu; 29.12.2026'da kaldırıldı.)
 
 // ---------- POST /api/cc/end ----------
 export async function end(req, store, fstore = null, now = Date.now()) {
@@ -212,7 +180,6 @@ export async function end(req, store, fstore = null, now = Date.now()) {
   const c = o && creds(o);
   if (!c) return bad();
   if (!(await checkAuth(store, c.pilotId, c.secret))) return forbidden();
-  await finalizeFlight(fstore, await store.get(`live/${c.pilotId}`, { type: "json" }).catch(() => null));
   await store.delete(`live/${c.pilotId}`);
   return ok();
 }
@@ -227,7 +194,7 @@ export async function live(req, store, now = Date.now(), fstore = null) {
   const out = [], stale = [];
   await Promise.all(blobs.map(async ({ key }) => {
     const r = await store.get(key, { type: "json" }).catch(() => null);
-    if (!r || typeof r.ts !== "number" || r.ts < cutoff) { stale.push(key); if (r) await finalizeFlight(fstore, r).catch(() => {}); }
+    if (!r || typeof r.ts !== "number" || r.ts < cutoff) stale.push(key);
     else out.push(admin ? { ...pick(r, PUBLIC_LIVE), ...pickSome(r, LIC_FIELDS) } : pick(r, PUBLIC_LIVE));  // secret, _rx, lisans çıkar
   }));
   await Promise.all(stale.map((k) => store.delete(k).catch(() => {})));
@@ -269,9 +236,6 @@ export async function profile(req, store, now = Date.now(), fstore = null, lstor
   const L = await checkLic(o.lic, lstore).catch(() => null);
   if (L) Object.assign(rec, L);
   await store.setJSON(`pilot/${c.pilotId}`, rec);  // üzerine yazar; uçuş listesi yok
-  // Program profili uçuş bitince gönderir: canlı kayıt inişi gördüyse uçuş "son uçuşlar"a yazılır ve işaretlenir.
-  const lv = await store.get(`live/${c.pilotId}`, { type: "json" }).catch(() => null);
-  if (lv && (await finalizeFlight(fstore, lv))) await store.setJSON(`live/${c.pilotId}`, { ...lv, _rec: true });
   return ok();
 }
 
@@ -398,11 +362,15 @@ export async function flight(req, store, fstore, now = Date.now(), lstore = null
   if (last && now - last < FLIGHT_INTERVAL * 1000) return tooMany();
   await fstore.set(`rl/${c.pilotId}`, String(now));
   const list = await fstore.get("recent", { type: "json" }).catch(() => null);
-  const rest = (Array.isArray(list) ? list : []).filter((f) => !(f && f.src === "auto" && f.pilotId === rec.pilotId && rec.ts - f.ts < 3 * 3600));
+  // Puansız eski kayıtlar (canlı haritadan çıkarılan "auto" kayıtlar) listeden temizlenir
+  const rest = (Array.isArray(list) ? list : []).filter(listed);
   const next = [rec, ...rest].slice(0, RECENT_KEEP);
   await fstore.setJSON("recent", next);
   return ok();
 }
+
+// Listede gösterilecek kayıt: programdan (/api/cc/flight) gelmiş ve puan harfi olan
+const listed = (f) => !!f && f.src !== "auto" && typeof f.grade === "string" && f.grade.length > 0;
 
 // ---------- GET /api/cc/recent?n=10 ----------
 // En fazla 20 uçuş, yeniden eskiye; 30 günden eskiler çıkar. secret hiç saklanmaz, pilotId döner.
@@ -415,7 +383,7 @@ export async function recent(req, fstore, now = Date.now()) {
   const cutoff = Math.floor(now / 1000) - RECENT_MAX_AGE;
   const list = await fstore.get("recent", { type: "json" }).catch(() => null);
   const out = (Array.isArray(list) ? list : [])
-    .filter((f) => f && f.ts >= cutoff && !(typeof f.airMin === "number" && f.airMin < MIN_AIR)).sort((a, b) => b.ts - a.ts).slice(0, n)
+    .filter((f) => listed(f) && f.ts >= cutoff && !(typeof f.airMin === "number" && f.airMin < MIN_AIR)).sort((a, b) => b.ts - a.ts).slice(0, n)
     .map((f) => ({ ...Object.fromEntries(PUBLIC_FLIGHT.map((k) => [k, f[k] ?? null])), ...(admin ? pickSome(f, LIC_FIELDS) : {}) }));
   if (admin) return json(200, out, ADMIN_H);
   return json(200, out, {

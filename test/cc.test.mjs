@@ -240,54 +240,33 @@ async function fly(s, f, phases, { t0 = NOW, step = 180000, flight = "VWG777", d
 }
 const FULL = ["gate", "taxi", "climb", "cruise", "cruise", "descent", "approach", "landed", "taxi", "gate"];
 
-test("auto: kalkıp inen uçuş /end ile son uçuşlara yazılır", async () => {
-  const s = memStore(), f = memStore();
-  const t = await fly(s, f, FULL);
-  assert.equal((await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t)).status, 200);
-  const [x, y] = await (await cc.recent(get("/api/cc/recent"), f, t)).json();
-  assert.equal(y, undefined);
-  assert.equal(x.flight, "VWG777"); assert.equal(x.dep, "LTFM"); assert.equal(x.blockMin, 27); assert.equal(x.airMin, 15);
-  assert.equal(x.fpm, null); assert.equal(x.grade, ""); assert.ok(x.distNm > 100); assert.equal(typeof x.depLat, "number");
-  assert.ok(!f.m.get("recent").includes(SECRET));
-});
-
-test("auto: inmeyen (yarım kalan) uçuş yazılmaz; kısa uçuş yazılmaz", async () => {
-  const s = memStore(), f = memStore();
-  let t = await fly(s, f, ["gate", "taxi", "climb", "cruise", "cruise", "cruise"]);
-  await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t);
-  t = await fly(s, f, ["taxi", "climb", "landed"], { t0: t + 60000, step: 30000 });
-  await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t);
-  assert.equal(f.m.get("recent"), undefined);
-});
-
-test("auto: /profile uçuşu kaydeder, sonraki /end ve yeni uçuş tekrar yazmaz", async () => {
+test("son uçuşlar: canlı harita uçuşu (/position + /end, /profile, bayat kayıt) listeye yazılmaz", async () => {
   const s = memStore(), f = memStore();
   let t = await fly(s, f, FULL);
   assert.equal((await cc.profile(post("/api/cc/profile", prof({ pilotId: ID2, updated: Math.floor(t / 1000) })), s, t, f)).status, 200);
-  assert.equal(JSON.parse(f.m.get("recent")).length, 1);
-  await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t + 1000);
-  assert.equal(JSON.parse(f.m.get("recent")).length, 1);
-});
-
-test("auto: /end gelmese de yeni uçuş başlayınca ya da kayıt bayatlayınca önceki uçuş yazılır", async () => {
-  const s = memStore(), f = memStore();
-  let t = await fly(s, f, FULL);
-  t = await fly(s, f, ["gate", "taxi"], { t0: t + 600000, flight: "VWG778", dep: "LTAI", arr: "LTFM" });
-  let list = JSON.parse(f.m.get("recent")); assert.equal(list.length, 1); assert.equal(list[0].flight, "VWG777");
-  // ikinci uçuş da tamamlanır, program /end göndermez; harita isteği bayat kaydı temizlerken yazar
-  t = await fly(s, f, ["climb", "cruise", "cruise", "descent", "approach", "landed", "gate"], { t0: t, flight: "VWG778", dep: "LTAI", arr: "LTFM" });
+  assert.equal((await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t)).status, 200);
+  t = await fly(s, f, FULL, { t0: t + 600000, flight: "VWG778", dep: "LTAI", arr: "LTFM" });
+  t = await fly(s, f, ["gate", "taxi"], { t0: t + 600000, flight: "VWG779" });
   await cc.live(get("/api/cc/live"), s, t + 400000, f);
-  list = JSON.parse(f.m.get("recent")); assert.equal(list.length, 2); assert.equal(list[0].flight, "VWG778");
-  assert.equal(s.m.get("live/" + ID2), undefined);
+  assert.equal(f.m.get("recent"), undefined);
+  assert.deepEqual(await (await cc.recent(get("/api/cc/recent"), f, t)).json(), []);
 });
 
-test("auto: program özeti (/flight) gelirse otomatik kaydın yerine geçer", async () => {
+test("son uçuşlar: puansız ve eski otomatik kayıtlar gösterilmez, sonraki /flight ile depodan da silinir", async () => {
   const s = memStore(), f = memStore();
-  const t = await fly(s, f, FULL);
-  await cc.end(post("/api/cc/end", { pilotId: ID2, secret: SECRET }), s, f, t);
-  await cc.flight(post("/api/cc/flight", fl({ pilotId: ID2, flight: "VWG777" })), s, f, t + 5000);
-  const list = JSON.parse(f.m.get("recent"));
-  assert.equal(list.length, 1); assert.equal(list[0].fpm, 142);
+  const T = Math.floor(NOW / 1000);
+  f.m.set("recent", JSON.stringify([
+    { ...fl({ flight: "AUTO1", fpm: null, score: null, grade: "" }), src: "auto", ts: T - 10, secret: undefined },
+    { ...fl({ flight: "NOGRADE", grade: "" }), ts: T - 20, secret: undefined },
+    { ...fl({ flight: "OK1" }), ts: T - 30, secret: undefined },
+  ]));
+  let list = await (await cc.recent(get("/api/cc/recent"), f, NOW)).json();
+  assert.deepEqual(list.map((x) => x.flight), ["OK1"]);
+  await cc.flight(post("/api/cc/flight", fl({ pilotId: ID2, flight: "VWG777" })), s, f, NOW + 5000);
+  const raw = JSON.parse(f.m.get("recent"));
+  assert.deepEqual(raw.map((x) => x.flight), ["VWG777", "OK1"]);
+  list = await (await cc.recent(get("/api/cc/recent"), f, NOW + 5000)).json();
+  assert.equal(list[0].grade, "A"); assert.equal(list[0].fpm, 142);
 });
 
 // ---------- Uçuş özeti alanları (Winter Update) ----------
