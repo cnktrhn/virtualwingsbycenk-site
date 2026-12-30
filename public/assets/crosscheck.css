@@ -351,3 +351,5 @@ a.cc-update{text-decoration:none;color:inherit}
 .cc-manuals h2{margin:0 0 .9rem}
 .cc-manuals .cc-btns{display:flex;flex-wrap:wrap;gap:.7rem}
 .cc-manuals .cc-soft{margin:.9rem 0 0}
+/* Uçak kutusu tek başına kaldığında üst ayırıcı yok */
+.cc-v109 > .cc-aircraft:first-child{border-top:0;margin-top:0;padding-top:0}

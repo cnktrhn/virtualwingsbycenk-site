@@ -1,9 +1,9 @@
 {
-  "latest": "1.1.0",
+  "latest": "1.0.9",
   "min": "1.0.0",
   "url": "https://secure.simmarket.com/account/downloads",
-  "notes_tr": "v1.1: PMDG 777 desteği, Crew Pad'de GSX ve Fenix EFB, canlı taksi haritası, Random Flight, kabin olayları ve daha fazlası. Tüm sahiplere ücretsiz.",
-  "notes_en": "v1.1: PMDG 777 support, GSX and the Fenix EFB on the Crew Pad, live taxi map, Random Flight, cabin events and more. Free for all owners.",
-  "notesTr": "v1.1: PMDG 777 desteği, Crew Pad'de GSX ve Fenix EFB, canlı taksi haritası, Random Flight, kabin olayları ve daha fazlası. Tüm sahiplere ücretsiz.",
-  "notesEn": "v1.1: PMDG 777 support, GSX and the Fenix EFB on the Crew Pad, live taxi map, Random Flight, cabin events and more. Free for all owners."
+  "notes_tr": "v1.1: PMDG 777 desteği, Yaklaşma ve İniş Koçu, Crew Pad'de GSX ve Fenix EFB, canlı taksi haritası, Random Flight, kabin olayları ve daha fazlası. Tüm sahiplere ücretsiz.",
+  "notes_en": "v1.1: PMDG 777 support, Approach & Landing Coach, GSX and the Fenix EFB on the Crew Pad, live taxi map, Random Flight, cabin events and more. Free for all owners.",
+  "notesTr": "v1.1: PMDG 777 desteği, Yaklaşma ve İniş Koçu, Crew Pad'de GSX ve Fenix EFB, canlı taksi haritası, Random Flight, kabin olayları ve daha fazlası. Tüm sahiplere ücretsiz.",
+  "notesEn": "v1.1: PMDG 777 support, Approach & Landing Coach, GSX and the Fenix EFB on the Crew Pad, live taxi map, Random Flight, cabin events and more. Free for all owners."
 }
