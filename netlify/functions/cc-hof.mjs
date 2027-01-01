@@ -1,5 +1,8 @@
 // CROSS-CHECK Hall of Fame – v2 (24.12.2026): + months (aylık XP – "Top Pilot of the Month")
 // v3 (24.12.2026): HOF_STAFF env'deki pilotlar staff:true – yarışma dışı (liste ve kazanan hesabında)
+// v4 (01.01.2027): VW Miles (CROSS-CHECK 1.2) – miles, milesEarned, lowcost, premium, profit, bestSales, bestProfit;
+//   son uçuşlarda svc, profit, sales, miles; aylık mil (months[ay].miles). Ocak 2027'den itibaren Ayın Pilotu aylık mile göre.
+//   Hall of Fame'de isim "Ad S." olarak gösterilir.
 // POST /api/cc/hof  : program kariyer özetini gönderir (pilotId + secret). İlk gönderen pilotId'yi sahiplenir (secret'ın SHA-256'sı saklanır).
 // GET  /api/cc/hof  : bütün pilotların özetini döner (Hall of Fame sayfası için). E-posta / seri / IP saklanmaz.
 // NOT (Netlify sohbetine): /api/cc/profile fonksiyonunda "lic" alanı nasıl doğrulanıyorsa aynısını aşağıdaki checkLic() içine koy.
@@ -103,13 +106,36 @@ async function legacyProfiles() {
   } catch { return []; }
 }
 
-// Aylık XP: { "2026-12": { xp, flights } } – en fazla son 13 ay
+// Aylık: { "2026-12": { xp, flights, miles? } } – en fazla son 13 ay. miles yalnız program gönderdiyse vardır.
 function cleanMonths(m) {
   const out = {};
   if (!m || typeof m !== "object") return out;
-  for (const k of Object.keys(m).filter((k) => /^\d{4}-\d{2}$/.test(k)).sort().slice(-13))
+  for (const k of Object.keys(m).filter((k) => /^\d{4}-\d{2}$/.test(k)).sort().slice(-13)) {
     out[k] = { xp: num(m[k]?.xp, 0, 1e6) ?? 0, flights: num(m[k]?.flights, 0, 1e4) ?? 0 };
+    const mi = num(m[k]?.miles, 0, 1e7); if (mi != null) out[k].miles = mi;
+  }
   return out;
+}
+
+// Aylık mil: program months[ay].miles gönderdiyse o kullanılır; göndermediyse bu ayın mili,
+// toplam kazanılan mildeki (milesEarned) artıştan hesaplanır ve kayıtta saklanır.
+function monthMiles(rec, prev, now = new Date()) {
+  const K = now.toISOString().slice(0, 7);
+  if (rec.months[K] && rec.months[K].miles != null) return;
+  // önceki aylarda hesaplanan mil değerleri korunur
+  for (const [k, v] of Object.entries(prev?.months || {})) if (v && v.miles != null && rec.months[k] && rec.months[k].miles == null) rec.months[k].miles = v.miles;
+  if (rec.milesEarned == null) return;
+  const before = typeof prev?.milesEarned === "number" ? prev.milesEarned : 0;
+  const delta = Math.max(0, rec.milesEarned - before);
+  const cur = num(prev?.months?.[K]?.miles, 0, 1e7) ?? 0;
+  if (!rec.months[K]) rec.months[K] = { xp: 0, flights: 0 };
+  rec.months[K].miles = cur + delta;
+}
+
+// "Cenk Tarhan" → "Cenk T." (tek kelimelik takma adlar olduğu gibi kalır)
+function shortName(n) {
+  const w = String(n || "").trim().split(/\s+/).filter(Boolean);
+  return w.length < 2 ? (w[0] || "Pilot") : `${w[0]} ${w[w.length - 1][0].toLocaleUpperCase("tr-TR")}.`;
 }
 
 function clean(b) {
@@ -120,6 +146,7 @@ function clean(b) {
     date: s(f?.date, 10), dep: s(f?.dep, 4), arr: s(f?.arr, 4), flight: s(f?.flight, 12), airline: s(f?.airline, 40),
     aircraft: s(f?.aircraft, 24), score: num(f?.score, 0, 100), grade: s(f?.grade, 2), fpm: num(f?.fpm, 0, 5000),
     blockMin: num(f?.blockMin, 0, 2000), rf: !!f?.rf,
+    svc: s(f?.svc, 12), profit: num(f?.profit, -1e9, 1e9), sales: num(f?.sales, 0, 1e9), miles: num(f?.miles, 0, 1e6),
   })) : [];
   return {
     pilotId: s(b.pilotId, 8), name: s(b.name, 40) || "Pilot", base: s(b.base, 4), country: s(b.country, 2),
@@ -129,6 +156,9 @@ function clean(b) {
     avgScore: num(b.avgScore, 0, 100) ?? 0, bestFpm: num(b.bestFpm, 0, 5000), countries: num(b.countries, 0, 300) ?? 0,
     airports: num(b.airports, 0, 1e5) ?? 0, nm: num(b.nm, 0, 1e8) ?? 0, rfDone: num(b.rfDone, 0, 1e5) ?? 0,
     since: s(b.since, 10), badges, last, months: cleanMonths(b.months), updated: Math.floor(Date.now() / 1000),
+    // VW Miles (1.2): gönderilmediyse null kalır, sayfa "—" yazar
+    miles: num(b.miles, 0, 1e8), milesEarned: num(b.milesEarned, 0, 1e8), lowcost: num(b.lowcost, 0, 1e5), premium: num(b.premium, 0, 1e5),
+    profit: num(b.profit, -1e10, 1e10), bestSales: num(b.bestSales, 0, 1e9), bestProfit: num(b.bestProfit, -1e9, 1e9),
   };
 }
 
@@ -146,7 +176,7 @@ export default async (req) => {
     for (const p of await legacyProfiles()) if (p && p.pilotId && !have.has(p.pilotId)) all.push(p);
     // v3 (24.12.2026): Virtual Wings ekibi "Top Pilot of the Month" yarışmasına katılmaz – Netlify env HOF_STAFF = pilot kimlikleri (virgülle)
     const STAFF = new Set(String(process.env.HOF_STAFF || "").toUpperCase().split(/[\s,;]+/).filter(Boolean));
-    all.forEach((p) => { if (STAFF.has(String(p.pilotId).toUpperCase())) p.staff = true; else delete p.staff; });
+    all.forEach((p) => { if (STAFF.has(String(p.pilotId).toUpperCase())) p.staff = true; else delete p.staff; p.name = shortName(p.name); });
     return json({ pilots: all, count: all.length }, 200, { "cache-control": "public, max-age=120" });
   }
 
@@ -160,6 +190,7 @@ export default async (req) => {
   const h = sha(b.secret);
   if (prev && prev.secretHash && prev.secretHash !== h) return json({ error: "secret" }, 403);
   const rec = { ...clean(b), secretHash: h };
+  monthMiles(rec, prev);
   await store.setJSON(b.pilotId, rec);
   return json({ ok: true });
 };

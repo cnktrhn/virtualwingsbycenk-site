@@ -94,6 +94,30 @@ h2 small{font:600 13px Inter,sans-serif;color:var(--muted)}
 .past b{color:var(--text)}
 @media (max-width:640px){.motm{grid-template-columns:1fr}.motm .pics,.motm .pics img.big{width:180px}.motm .pics img.big{height:214px}.motm h2{font-size:32px}}
 
+/* VW Miles ve ödüller (CROSS-CHECK 1.2) */
+html:not(.tr) [data-l="tr"],html.tr [data-l="en"]{display:none}
+.rw{margin:46px 0 10px;padding-top:8px;scroll-margin-top:20px}
+.rw .soon{display:inline-block;background:var(--gold);color:#08111C;font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:5px 10px;border-radius:20px;text-transform:uppercase}
+.rw h2{font-size:40px;margin:12px 0 8px}
+.rw .intro{color:var(--muted);max-width:760px;margin:0 0 18px}
+.rw h3{font:800 22px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 10px;color:var(--text)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.svc div{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px 18px}
+.svc b{display:block;color:var(--gold);font:800 20px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;margin-bottom:6px}
+.svc p{margin:0}
+.rw .note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.rt{width:100%;min-width:300px;border-collapse:collapse;background:var(--panel);border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.rt th{font:600 12px Inter,sans-serif;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--edge)}
+.rt td{padding:10px 14px;border-bottom:1px solid #132640}
+.rt tr:last-child td{border-bottom:0}
+.rt .num{text-align:right;white-space:nowrap;font:800 18px "Barlow Condensed",sans-serif;color:var(--gold)}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;counter-reset:st}
+.steps li{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px 18px 16px 58px;position:relative;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#08111C;display:grid;place-items:center;font:800 18px "Barlow Condensed",sans-serif}
+.rules-box{border:2px solid var(--gold);border-radius:14px;padding:16px 20px;background:#0B1728}
+.rules-box ul{margin:0;padding-left:18px}
+.rules-box li{margin:6px 0}
+@media (max-width:520px){.rw h2{font-size:32px}}
 footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
 @media (max-width:520px){h1{font-size:46px}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
@@ -105,19 +129,89 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 50px}
   <div class="kicker">CROSS-CHECK BY VIRTUAL WINGS</div>
   <h1 id="t">Hall of Fame</h1>
   <p class="lead" id="lead">Every captain flying with CROSS-CHECK, with the career they have built: rank, hours, landings and badges. </p>
+  <p style="margin:10px 0 0"><a href="#rewards" id="rwlink" style="color:var(--gold);font-weight:700;text-decoration:none">VW Miles &amp; rewards →</a></p>
 </header>
 <section class="motm" id="motm" aria-label="Top Pilot of the Month"></section>
 <div class="show" id="show"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search name, base or country" aria-label="Search"><span class="count" id="count"></span></div>
 <main id="list"><p class="empty" id="loading">Loading…</p></main>
+<section class="rw" id="rewards" aria-labelledby="rw-h">
+  <span class="soon"><span data-l="en">Coming with v1.2</span><span data-l="tr">v1.2 ile geliyor</span></span>
+  <h2 id="rw-h"><span data-l="en">VW Miles – Fly. Earn. Get real rewards.</span><span data-l="tr">VW Miles – Uç. Kazan. Gerçek ödüller al.</span></h2>
+  <p class="intro"><span data-l="en">Every flight you complete in CROSS-CHECK ends with a receipt: ticket revenue, onboard sales, fuel and costs, profit – and the VW Miles you earned. Collect miles and claim real Virtual Wings gifts.</span><span data-l="tr">CROSS-CHECK'te tamamladığınız her uçuş bir makbuzla biter: bilet geliri, kabin satışları, yakıt ve masraflar, kâr – ve kazandığınız VW Miles. Milleri biriktirin, gerçek Virtual Wings hediyeleri alın.</span></p>
+
+  <h3><span data-l="en">Low cost or premium?</span><span data-l="tr">Low cost mu, premium mu?</span></h3>
+  <div class="svc">
+    <div><b>LOW COST</b><p><span data-l="en">Buy-on-board. Pre-ordered meals, café trolley and duty-free. You earn from tickets AND onboard sales.</span><span data-l="tr">Satın alarak ikram. Ön siparişli yemekler, satış arabası ve duty-free. Hem biletten hem kabin satışından kazanırsınız.</span></p></div>
+    <div><b>PREMIUM</b><p><span data-l="en">Complimentary meal service. You earn from ticket revenue; catering is a cost. Great service is rewarded with bonus miles.</span><span data-l="tr">Ücretsiz yemek servisi. Bilet gelirinden kazanırsınız; ikram bir masraftır. İyi servis bonus milla ödüllendirilir.</span></p></div>
+  </div>
+  <p class="note"><span data-l="en">Both service types earn about the same miles – choose the one you enjoy.</span><span data-l="tr">İki servis tipi de yaklaşık aynı mili kazandırır – hangisini seviyorsanız onu seçin.</span></p>
+
+  <h3><span data-l="en">How to earn miles</span><span data-l="tr">Nasıl mil kazanılır</span></h3>
+  <div class="scroll"><table class="rt"><thead><tr><th><span data-l="en">For</span><span data-l="tr">Ne için</span></th><th class="num" style="font:600 12px Inter,sans-serif;color:var(--muted)"><span data-l="en">Miles</span><span data-l="tr">Mil</span></th></tr></thead><tbody>
+    <tr><td><span data-l="en">Every completed flight</span><span data-l="tr">Tamamlanan her uçuş</span></td><td class="num">100</td></tr>
+    <tr><td><span data-l="en">Each flight hour</span><span data-l="tr">Her uçuş saati</span></td><td class="num">+100</td></tr>
+    <tr><td><span data-l="en">Low cost: onboard sales</span><span data-l="tr">Low cost: kabin satışları</span></td><td class="num"><span data-l="en">up to 100</span><span data-l="tr">100'e kadar</span></td></tr>
+    <tr><td><span data-l="en">Premium: meal service</span><span data-l="tr">Premium: yemek servisi</span></td><td class="num">+60</td></tr>
+    <tr><td><span data-l="en">Premium: satisfaction 85%+</span><span data-l="tr">Premium: memnuniyet %85 ve üstü</span></td><td class="num">+50</td></tr>
+    <tr><td><span data-l="en">On-time arrival (5 min or less)</span><span data-l="tr">Zamanında varış (5 dk'ya kadar)</span></td><td class="num">+40</td></tr>
+    <tr><td><span data-l="en">Soft landing under 150 fpm</span><span data-l="tr">150 fpm altı iniş</span></td><td class="num">+50</td></tr>
+    <tr><td><span data-l="en">Landing under 300 fpm</span><span data-l="tr">300 fpm altı iniş</span></td><td class="num">+30</td></tr>
+  </tbody></table></div>
+
+  <h3><span data-l="en">Rewards</span><span data-l="tr">Ödüller</span></h3>
+  <div class="scroll"><table class="rt"><thead><tr><th><span data-l="en">Reward</span><span data-l="tr">Ödül</span></th><th class="num" style="font:600 12px Inter,sans-serif;color:var(--muted)"><span data-l="en">Miles</span><span data-l="tr">Mil</span></th></tr></thead><tbody>
+    <tr><td><span data-l="en">Crew badge (digital)</span><span data-l="tr">Ekip rozeti (dijital)</span></td><td class="num"><span data-l="en">3,000</span><span data-l="tr">3.000</span></td></tr>
+    <tr><td><span data-l="en">Flight Strip license key</span><span data-l="tr">Flight Strip lisans anahtarı</span></td><td class="num"><span data-l="en">15,000</span><span data-l="tr">15.000</span></td></tr>
+    <tr><td><span data-l="en">Virtual Wings magnet</span><span data-l="tr">Virtual Wings magnet</span></td><td class="num"><span data-l="en">20,000</span><span data-l="tr">20.000</span></td></tr>
+    <tr><td><span data-l="en">Virtual Wings keychain</span><span data-l="tr">Virtual Wings anahtarlık</span></td><td class="num"><span data-l="en">25,000</span><span data-l="tr">25.000</span></td></tr>
+    <tr><td><span data-l="en">Personal custom livery</span><span data-l="tr">Kişiye özel livery</span></td><td class="num"><span data-l="en">30,000</span><span data-l="tr">30.000</span></td></tr>
+    <tr><td><span data-l="en">Virtual Wings mug</span><span data-l="tr">Virtual Wings kupa</span></td><td class="num"><span data-l="en">50,000</span><span data-l="tr">50.000</span></td></tr>
+    <tr><td><span data-l="en">Virtual Wings T-shirt</span><span data-l="tr">Virtual Wings tişört</span></td><td class="num"><span data-l="en">80,000</span><span data-l="tr">80.000</span></td></tr>
+  </tbody></table></div>
+
+  <h3><span data-l="en">How to claim</span><span data-l="tr">Nasıl talep edilir</span></h3>
+  <ol class="steps">
+    <li><span data-l="en">In CROSS-CHECK open <b>Career → VW MILES</b> and tap <b>Claim</b> next to the reward.</span><span data-l="tr">CROSS-CHECK'te <b>Career → VW MILES</b>'ı açın ve ödülün yanındaki <b>Claim</b>'e dokunun.</span></li>
+    <li><span data-l="en">The miles are deducted and an e-mail to info@virtualwingsbycenk.com opens with your details. Add your postal address and send it.</span><span data-l="tr">Mil bakiyenizden düşer ve bilgilerinizle info@virtualwingsbycenk.com adresine bir e-posta açılır. Posta adresinizi ekleyip gönderin.</span></li>
+    <li><span data-l="en">We check your claim and send your reward. Digital rewards by e-mail, physical gifts by post.</span><span data-l="tr">Talebinizi kontrol edip ödülünüzü göndeririz. Dijital ödüller e-posta ile, fiziksel hediyeler posta ile.</span></li>
+  </ol>
+
+  <h3><span data-l="en">Rules</span><span data-l="tr">Kurallar</span></h3>
+  <div class="rules-box">
+    <ul data-l="en">
+      <li>Only completed flights earn miles. A flight that is not finished (cancelled, closed early, crashed) earns nothing – no miles, no career entry, no flight log, no Hall of Fame.</li>
+      <li>Your first and last name must be entered in CROSS-CHECK Settings. Flights flown without a full name earn no miles, and miles are never added afterwards.</li>
+      <li>Miles are not added retroactively for flights flown before v1.2.</li>
+      <li>Every claim is checked and approved by hand by Virtual Wings.</li>
+      <li>Miles have no cash value. They cannot be exchanged for money, transferred or sold.</li>
+      <li>Physical gifts need a valid postal address. Digital rewards (badge, Flight Strip key, livery) are sent by e-mail.</li>
+      <li>Claims that use manipulated data or files may be refused and the miles removed.</li>
+      <li>On the Hall of Fame your name is shown as first name + initial (e.g. "Cenk T.").</li>
+      <li>Virtual Wings may change rewards, mile values and these rules; changes are announced on this page.</li>
+    </ul>
+    <ul data-l="tr">
+      <li>Sadece tamamlanan uçuşlar mil kazandırır. Bitmeyen uçuş (iptal, erken kapatılan, kaza) hiçbir şey kazandırmaz – mil yok, kariyere, uçuş kaydına ve Hall of Fame'e eklenmez.</li>
+      <li>CROSS-CHECK Settings'te adınız ve soyadınız girilmiş olmalı. Ad soyad olmadan yapılan uçuşlar mil kazandırmaz ve mil sonradan asla eklenmez.</li>
+      <li>v1.2'den önce yapılan uçuşlar için geriye dönük mil verilmez.</li>
+      <li>Her talep Virtual Wings tarafından elle kontrol edilip onaylanır.</li>
+      <li>Millerin nakit değeri yoktur. Paraya çevrilemez, devredilemez, satılamaz.</li>
+      <li>Fiziksel hediyeler için geçerli bir posta adresi gerekir. Dijital ödüller (rozet, Flight Strip anahtarı, livery) e-posta ile gönderilir.</li>
+      <li>Değiştirilmiş veri ya da dosyalarla yapılan talepler reddedilebilir ve miller silinebilir.</li>
+      <li>Hall of Fame'de adınız ad + soyadın baş harfi olarak görünür (ör. "Cenk T.").</li>
+      <li>Virtual Wings ödülleri, mil değerlerini ve bu kuralları değiştirebilir; değişiklikler bu sayfada duyurulur.</li>
+    </ul>
+  </div>
+</section>
 <footer id="foot">Careers update after every flight in CROSS-CHECK. Pilots appear with the callsign or name in their CROSS-CHECK profile. To be removed from this page, write to info@virtualwingsbycenk.com.</footer>
 </div>
 <script>
 const TR=new URLSearchParams(location.search).get("lang")==="tr";   // site İngilizce; Türkçe yalnız ?lang=tr
-const L=TR?{t:"Onur Listesi",lead:"CROSS-CHECK ile uçan bütün kaptanlar ve kurdukları kariyer: rütbe, saat, inişler ve rozetler.",q:"Ad, üs ya da ülke ara",pil:"pilot",pil1:"pilot",fl:"Uçuş",hr:"Saat",avg:"Ort. puan",best:"En iyi iniş",cty:"Ülke",rf:"Random flight",last:"Son uçuş",open:"Pilot sayfası ↗",smooth:"En yumuşak iniş",hours:"En çok saat",countries:"En çok ülke",rfs:"En çok random flight",none:"Aramaya uyan pilot yok.",soon:"Liste, kaptanlar CROSS-CHECK'in yeni sürümünü açtıkça dolacak – geçmiş uçuşları dahil.",err:"Liste şu an yüklenemedi. Biraz sonra tekrar deneyin.",foot:"Kariyerler CROSS-CHECK'te her uçuştan sonra güncellenir. Pilotlar CROSS-CHECK profilindeki takma adı ya da adıyla görünür. Bu sayfadan çıkmak için info@virtualwingsbycenk.com adresine yazın.",since:"başlangıç",pilot:"Pilot",rank:"Rütbe",bdg:"Rozet",mxp:"Bu ay",motm:"AYIN PİLOTU",nobody:"Bu ay henüz uçuş yok – kupa sahibini bekliyor.",fl1:"uçuş",thism:"bu ay",ends:d=>d<=1?"Son gün!":`Bitmesine ${d} gün`,prize:"Ayı Hall of Fame'de en çok XP ile bitir, resmi Virtual Wings kupası senin – kapına kadar, bizden.",rules:"Takvim ayı (UTC) içinde en çok XP kazanan pilot kazanır; eşitlikte uçuş sayısı fazla olan. Kazanan ayın ilk günlerinde Discord'da duyurulur; kupanı almak için info@virtualwingsbycenk.com adresine yaz.",past:"Geçmiş kazananlar"}
-:{t:"Hall of Fame",lead:document.getElementById("lead").textContent,q:"Search name, base or country",pil:"pilots",pil1:"pilot",fl:"Flights",hr:"Hours",avg:"Avg score",best:"Best landing",cty:"Countries",rf:"Random flights",last:"Last flight",open:"Pilot page ↗",smooth:"Smoothest landing",hours:"Most hours",countries:"Most countries",rfs:"Most random flights",none:"No pilot matches your search.",soon:"The list fills up as captains open the new CROSS-CHECK version – past flights included.",err:"The list can't be loaded right now. Please try again shortly.",foot:document.getElementById("foot").textContent,since:"since",pilot:"Pilot",rank:"Rank",bdg:"Badges",mxp:"This month",motm:"TOP PILOT OF THE MONTH",nobody:"No flights yet this month – the mug is waiting for its owner.",fl1:"flights",thism:"this month",ends:d=>d<=1?"Last day!":`Ends in ${d} days`,prize:"Finish the month with the most XP in the Hall of Fame and the official Virtual Wings mug is yours – shipped to your door, on us.",rules:"The pilot who earns the most XP during the calendar month (UTC) wins; ties go to the pilot with more flights. The winner is announced on Discord in the first days of the next month – write to info@virtualwingsbycenk.com to claim your mug.",past:"Past winners"};
+const L=TR?{t:"Onur Listesi",lead:"CROSS-CHECK ile uçan bütün kaptanlar ve kurdukları kariyer: rütbe, saat, inişler ve rozetler.",q:"Ad, üs ya da ülke ara",pil:"pilot",pil1:"pilot",fl:"Uçuş",hr:"Saat",avg:"Ort. puan",best:"En iyi iniş",cty:"Ülke",rf:"Random flight",last:"Son uçuş",open:"Pilot sayfası ↗",smooth:"En yumuşak iniş",hours:"En çok saat",countries:"En çok ülke",rfs:"En çok random flight",none:"Aramaya uyan pilot yok.",soon:"Liste, kaptanlar CROSS-CHECK'in yeni sürümünü açtıkça dolacak – geçmiş uçuşları dahil.",err:"Liste şu an yüklenemedi. Biraz sonra tekrar deneyin.",foot:"Kariyerler CROSS-CHECK'te her uçuştan sonra güncellenir. Pilotlar CROSS-CHECK profilindeki takma adı ya da adıyla görünür. Bu sayfadan çıkmak için info@virtualwingsbycenk.com adresine yazın.",since:"başlangıç",pilot:"Pilot",rank:"Rütbe",bdg:"Rozet",mxp:"Bu ay",motm:"AYIN PİLOTU",nobody:"Bu ay henüz uçuş yok – kupa sahibini bekliyor.",fl1:"uçuş",thism:"bu ay",ends:d=>d<=1?"Son gün!":`Bitmesine ${d} gün`,prize:"Ayı Hall of Fame'de en çok XP ile bitir, resmi Virtual Wings kupası senin – kapına kadar, bizden.",rules:"Takvim ayı (UTC) içinde en çok XP kazanan pilot kazanır; eşitlikte uçuş sayısı fazla olan. Kazanan ayın ilk günlerinde Discord'da duyurulur; kupanı almak için info@virtualwingsbycenk.com adresine yaz.",prizeM:"Ayı Hall of Fame'de en çok VW Miles ile bitir, resmi Virtual Wings kupası senin – kapına kadar, bizden.",rulesM:"Takvim ayı (UTC) içinde en çok VW Miles kazanan pilot kazanır; eşitlikte uçuş sayısı fazla olan. Kazanan ayın ilk günlerinde Discord'da duyurulur; kupanı almak için info@virtualwingsbycenk.com adresine yaz.",past:"Geçmiş kazananlar",mi:"VW Miles",mie:"Kazanılan mil",lc:"Low cost uçuş",pr:"Premium uçuş",pf:"Toplam kâr",bs:"En iyi kabin satışı",bp:"En iyi kâr",rwl:"VW Miles ve ödüller →"}
+:{t:"Hall of Fame",lead:document.getElementById("lead").textContent,q:"Search name, base or country",pil:"pilots",pil1:"pilot",fl:"Flights",hr:"Hours",avg:"Avg score",best:"Best landing",cty:"Countries",rf:"Random flights",last:"Last flight",open:"Pilot page ↗",smooth:"Smoothest landing",hours:"Most hours",countries:"Most countries",rfs:"Most random flights",none:"No pilot matches your search.",soon:"The list fills up as captains open the new CROSS-CHECK version – past flights included.",err:"The list can't be loaded right now. Please try again shortly.",foot:document.getElementById("foot").textContent,since:"since",pilot:"Pilot",rank:"Rank",bdg:"Badges",mxp:"This month",motm:"TOP PILOT OF THE MONTH",nobody:"No flights yet this month – the mug is waiting for its owner.",fl1:"flights",thism:"this month",ends:d=>d<=1?"Last day!":`Ends in ${d} days`,prize:"Finish the month with the most XP in the Hall of Fame and the official Virtual Wings mug is yours – shipped to your door, on us.",rules:"The pilot who earns the most XP during the calendar month (UTC) wins; ties go to the pilot with more flights. The winner is announced on Discord in the first days of the next month – write to info@virtualwingsbycenk.com to claim your mug.",prizeM:"Finish the month with the most VW Miles in the Hall of Fame and the official Virtual Wings mug is yours – shipped to your door, on us.",rulesM:"The pilot who earns the most VW Miles during the calendar month (UTC) wins; ties go to the pilot with more flights. The winner is announced on Discord in the first days of the next month – write to info@virtualwingsbycenk.com to claim your mug.",past:"Past winners",mi:"VW Miles",mie:"Miles earned",lc:"Low cost flights",pr:"Premium flights",pf:"Total profit",bs:"Best onboard sales",bp:"Best profit",rwl:"VW Miles & rewards →"};
+document.documentElement.classList.toggle("tr",TR);document.documentElement.lang=TR?"tr":"en";
 document.title=L.t+" · CROSS-CHECK by Virtual Wings";
-document.getElementById("t").textContent=L.t;document.getElementById("lead").textContent=L.lead;document.getElementById("q").placeholder=L.q;document.getElementById("foot").textContent=L.foot;
+document.getElementById("t").textContent=L.t;document.getElementById("rwlink").textContent=L.rwl;document.getElementById("lead").textContent=L.lead;document.getElementById("q").placeholder=L.q;document.getElementById("foot").textContent=L.foot;
 const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const flag=c=>c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):"";
 const n0=n=>Math.round(n||0).toLocaleString(TR?"tr-TR":"en-GB");
@@ -125,19 +219,24 @@ let P=[],SORT="xp",OPEN="";
 const now=new Date(),MK=now.toISOString().slice(0,7);
 const mxp=(p,k=MK)=>((p.months||{})[k]||{}).xp||0, mfl=(p,k=MK)=>((p.months||{})[k]||{}).flights||0;
 const mname=k=>new Date(k+"-15T00:00:00Z").toLocaleString(TR?"tr-TR":"en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
-const START="2026-12";
-function leaders(k){return k<START?[]:P.filter(p=>!p.staff&&mxp(p,k)>0).sort((a,b)=>mxp(b,k)-mxp(a,k)||mfl(b,k)-mfl(a,k))}
+const START="2026-12", MILES_START="2027-01";   // Aralık 2026: XP kuralı · Ocak 2027'den itibaren aylık VW Miles
+const mmi=(p,k=MK)=>((p.months||{})[k]||{}).miles||0;
+const byMiles=k=>k>=MILES_START;
+const mval=(p,k=MK)=>byMiles(k)?mmi(p,k):mxp(p,k);
+const munit=k=>byMiles(k)?"VW Miles":"XP";
+const D=v=>v==null||v===""?"—":v;
+function leaders(k){return k<START?[]:P.filter(p=>!p.staff&&mval(p,k)>0).sort((a,b)=>mval(b,k)-mval(a,k)||mfl(b,k)-mfl(a,k))}
 function motm(){
   const ls=leaders(MK), w=ls[0];
   const end=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1), days=Math.ceil((end-now)/864e5);
-  const prev=[];for(let i=1;i<=6;i++){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,15)),k=d.toISOString().slice(0,7),x=leaders(k)[0];if(x)prev.push(`${mname(k)}: <b>${E(x.name)}</b> ${flag(x.country)} (${n0(mxp(x,k))} XP)`)}
+  const prev=[];for(let i=1;i<=6;i++){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,15)),k=d.toISOString().slice(0,7),x=leaders(k)[0];if(x)prev.push(`${mname(k)}: <b>${E(x.name)}</b> ${flag(x.country)} (${n0(mval(x,k))} ${munit(k)})`)}
   document.getElementById("motm").innerHTML=`<div class="pics"><img class="big" id="mugbig" src="mug2.jpg" alt="The official Virtual Wings mug" width="210" height="250"><div class="th">${["mug2.jpg","mug.jpg","cap.jpg","tshirt.jpg","longsleeve.jpg"].map((f,i)=>`<button type="button" class="${i?"":"on"}" data-img="${f}" aria-label="${f==="cap.jpg"?"Virtual Wings cap":"Photo "+(i+1)}"><img src="${f}" alt=""></button>`).join("")}</div></div><div>
    <div class="k">${L.motm} · ${E(mname(MK)).toLocaleUpperCase(TR?"tr-TR":"en-GB")}</div>
-   ${w?`<h2>${E(w.name)} ${flag(w.country)}</h2><div class="lead1">${n0(mxp(w))} XP · ${mfl(w)} ${L.fl1} ${L.thism}</div>`:`<h2 style="font-size:30px">${L.nobody}</h2>`}
-   ${ls.length>1?`<ol>${ls.slice(1,3).map((p,i)=>`<li>#${i+2} <b>${E(p.name)}</b> ${flag(p.country)} · ${n0(mxp(p))} XP</li>`).join("")}</ol>`:""}
+   ${w?`<h2>${E(w.name)} ${flag(w.country)}</h2><div class="lead1">${byMiles(MK)?`${n0(mmi(w))} VW Miles · ${mfl(w)} ${L.fl1} · ${L.best.toLocaleLowerCase(TR?"tr-TR":"en-GB")} ${w.bestFpm!=null?w.bestFpm+" fpm":"—"}`:`${n0(mxp(w))} XP · ${mfl(w)} ${L.fl1} ${L.thism}`}</div>`:`<h2 style="font-size:30px">${L.nobody}</h2>`}
+   ${ls.length>1?`<ol>${ls.slice(1,3).map((p,i)=>`<li>#${i+2} <b>${E(p.name)}</b> ${flag(p.country)} · ${n0(mval(p))} ${munit(MK)}</li>`).join("")}</ol>`:""}
    <div class="ends">${L.ends(days)}</div>
-   <p class="prize">${L.prize}</p>
-   <p class="rules">${L.rules}</p>
+   <p class="prize">${byMiles(MK)?L.prizeM:L.prize}</p>
+   <p class="rules">${byMiles(MK)?L.rulesM:L.rules}</p>
    ${prev.length?`<div class="past">${L.past}: ${prev.join(" · ")}</div>`:""}</div>`;
 }
 const COLS=[["xp","XP"],["flights",null],["hours",null],["avgScore",null],["bestFpm",null],["badges",null]];
@@ -145,28 +244,30 @@ function badgeTxt(p){return (p.badges||[]).map(b=>E(TR?b.tr:b.en)).join(" · ")}
 function row(p,i){
   const rn=TR?(p.rankTr||p.rankEn):(p.rankEn||p.rankTr);
   const lf=(p.last||[])[0];
-  const rows=(p.last||[]).map(f=>`<tr><td>${E(f.date)}</td><td>${E(f.dep)} → ${E(f.arr)}${f.rf?" ★":""}</td><td>${E(f.aircraft)}</td><td>${f.score!=null?f.score+"%":""}${f.fpm!=null?" · "+f.fpm+" fpm":""}</td></tr>`).join("");
+  const nn=v=>v==null?"—":n0(v);
+  const rows=(p.last||[]).map(f=>`<tr><td>${E(f.date)}</td><td>${E(f.dep)} → ${E(f.arr)}${f.rf?" ★":""}</td><td>${E(f.aircraft)}</td><td>${f.score!=null?f.score+"%":""}${f.fpm!=null?" · "+f.fpm+" fpm":""}</td><td>${E(D(f.svc))}</td><td>${nn(f.sales)}</td><td>${nn(f.profit)}</td><td>${f.miles!=null?n0(f.miles)+" mi":"—"}</td></tr>`).join("");
+  const mil=`<div style="margin-top:4px;color:var(--muted)">${L.mi}: <b style="color:var(--gold)">${nn(p.miles)}</b> · ${L.mie}: ${nn(p.milesEarned)} · ${L.lc}: ${nn(p.lowcost)} · ${L.pr}: ${nn(p.premium)} · ${L.pf}: ${nn(p.profit)} · ${L.bs}: ${nn(p.bestSales)} · ${L.bp}: ${nn(p.bestProfit)}</div>`;
   return `<tr class="p ${i===0?"top1":""}" data-id="${E(p.pilotId)}" tabindex="0">
    <td>${i+1}</td>
    <td><div class="who"><div class="av" style="background:${E(p.color)}">${E(p.initials||"VW")}</div><div><b>${E(p.name)} ${flag(p.country)}</b><small>${p.base?E(p.base):""}${p.staff?`${p.base?" · ":""}<span class="staff">${TR?"Virtual Wings ekibi – yarışma dışı":"Virtual Wings team – not in the monthly contest"}</span>`:""}</small></div></div></td>
    <td>${E(rn)} <span class="ep">${"<i></i>".repeat(p.stripes||0)}</span></td>
    <td class="num xp">${n0(p.xp)}</td>
-   <td class="num">${mxp(p)?n0(mxp(p)):"–"}</td>
+   <td class="num">${mval(p)?n0(mval(p)):"–"}</td>
    <td class="num">${n0(p.flights)}</td>
    <td class="num hide-s">${n0(p.hours)}</td>
    <td class="num hide-s">${p.avgScore!=null?n0(p.avgScore)+"%":"–"}</td>
    <td class="num hide-s">${p.bestFpm!=null?p.bestFpm+" fpm":"–"}</td>
    <td class="num hide-s">${(p.badges||[]).length}</td>
    <td class="hide-s">${lf?E(lf.dep)+" → "+E(lf.arr)+"<br><small style='color:var(--muted)'>"+E(lf.date)+"</small>":"–"}</td>
-  </tr>${OPEN===p.pilotId?`<tr class="det"><td colspan="11">${badgeTxt(p)?`<div><b>${L.bdg}:</b> ${badgeTxt(p)}</div>`:""}<div style="margin-top:4px;color:var(--muted)">${L.cty}: ${p.countries} · ${L.rf}: ${p.rfDone} · ${n0(p.nm)} nm${p.since?" · "+L.since+" "+E(p.since):""}</div>${rows?`<table>${rows}</table>`:""}<a href="/crosscheck/pilot/?id=${encodeURIComponent(p.pilotId)}">${L.open}</a></td></tr>`:""}`}
+  </tr>${OPEN===p.pilotId?`<tr class="det"><td colspan="11">${badgeTxt(p)?`<div><b>${L.bdg}:</b> ${badgeTxt(p)}</div>`:""}<div style="margin-top:4px;color:var(--muted)">${L.cty}: ${p.countries} · ${L.rf}: ${p.rfDone} · ${n0(p.nm)} nm${p.since?" · "+L.since+" "+E(p.since):""}</div>${mil}${rows?`<table>${rows}</table>`:""}<a href="/crosscheck/pilot/?id=${encodeURIComponent(p.pilotId)}">${L.open}</a></td></tr>`:""}`}
 function draw(){
   const q=document.getElementById("q").value.trim().toLowerCase();
   const list=P.filter(p=>!q||[p.name,p.base,p.country,p.rankEn,p.rankTr].join(" ").toLowerCase().includes(q));
-  const key=SORT, val=p=>key==="mxp"?mxp(p):key==="badges"?(p.badges||[]).length:key==="bestFpm"?(p.bestFpm==null?1e9:p.bestFpm):(p[key]||0);
+  const key=SORT, val=p=>key==="mxp"?mval(p):key==="badges"?(p.badges||[]).length:key==="bestFpm"?(p.bestFpm==null?1e9:p.bestFpm):(p[key]||0);
   list.sort((a,b)=>key==="bestFpm"?val(a)-val(b):val(b)-val(a));
   document.getElementById("count").textContent=`${list.length} ${list.length===1?L.pil1:L.pil}`;
   const th=(k,lab,cls)=>`<th class="${cls||""} ${k&&SORT===k?"on":""}" ${k?`data-k="${k}"`:""}>${lab}${k&&SORT===k?" ▾":""}</th>`;
-  const head=`<thead><tr>${th("","#")}${th("",L.pilot)}${th("",L.rank)}${th("xp","XP","num")}${th("mxp",L.mxp,"num")}${th("flights",L.fl,"num")}${th("hours",L.hr,"num hide-s")}${th("avgScore",L.avg,"num hide-s")}${th("bestFpm",L.best,"num hide-s")}${th("badges",L.bdg,"num hide-s")}${th("",L.last,"hide-s")}</tr></thead>`;
+  const head=`<thead><tr>${th("","#")}${th("",L.pilot)}${th("",L.rank)}${th("xp","XP","num")}${th("mxp",L.mxp+(byMiles(MK)?" (mi)":""),"num")}${th("flights",L.fl,"num")}${th("hours",L.hr,"num hide-s")}${th("avgScore",L.avg,"num hide-s")}${th("bestFpm",L.best,"num hide-s")}${th("badges",L.bdg,"num hide-s")}${th("",L.last,"hide-s")}</tr></thead>`;
   document.getElementById("list").innerHTML=`<div class="scroll"><table class="tbl">${head}<tbody>${list.map(row).join("")}</tbody></table></div>`+(list.length?"":`<p class="empty">${q?L.none:L.soon}</p>`);
 }
 function show(){
